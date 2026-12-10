@@ -132,6 +132,7 @@ The site then lists the page for Google, adds it to the sitemap, and removes the
 - Content: `src/content/pages/*.yml` (one file per page) and `src/content/site/settings.yml`. Schema: `src/content.config.ts`.
 - Editor config: `.pages.yml`. Media: `src/media` (saved in content as `/src/media/<file>`).
 - Build: `npm run build` (output `dist/`). Check: `npm run check:links` (links, anchors, one H1, canonical, JSON-LD, copy rules, image metadata).
+- Deploy: `.github/workflows/deploy-pages.yml` runs on every push to `main` (every editor Save): build with `PREVIEW=true` and `SITE_URL=https://mluckx.github.io/oru-labs`, then the checks, then GitHub Pages. A failed check stops the deploy. CI uses the safe word list `scripts/copy-rules.ci.json`; the full list stays local and uncommitted.
 - Site URL: `siteUrl` in `settings.yml` (or env `SITE_URL`). A sub-path sets the base, e.g. `https://mluckx.github.io/oru-labs` gives `/oru-labs`. Preview switch: `preview` in `settings.yml` (or env `PREVIEW=true|false`).
 - Links in content are written from the site root (`/meeting-room-lisbon/`). The `u()` helper adds the base path.
 - Sitemap, `robots.txt` and `llms.txt` are generated from the content. Pages with `confirmed: false` get `noindex,follow` and are left out of the sitemap.
@@ -153,7 +154,19 @@ The site then lists the page for Google, adds it to the sitemap, and removes the
 3. In **Settings**, switch **Preview mode** off.
 4. Set the real booking link.
 
-**Auto-update from the editor.** The file `deploy/github-pages.yml` is ready. To turn it on, Michaël runs once on the assistant's computer: `gh auth refresh -s workflow`. Then the assistant moves the file to `.github/workflows/` and every Save in the editor rebuilds the site.
+**Saves go live by themselves.**
+
+- Click **Save** in the editor. The preview updates in about 1 to 2 minutes.
+- Reload the page to see it. (Your browser may keep the old page for a minute.)
+
+**If a change does not show up:**
+
+1. Go to **github.com/mluckx/oru-labs** and click the **Actions** tab.
+2. Look at the top line.
+   - Green tick = done. Wait one minute, then reload.
+   - Yellow dot = still working. Wait.
+   - Red cross = it failed. The old version stays online, nothing breaks.
+3. If it is red: click it to see the reason, or ask the Oru Labs assistant in chat. A common cause is a missing photo, or a banned word or an em dash in the text.
 
 Before launch, decide:
 

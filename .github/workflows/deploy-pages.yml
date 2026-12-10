@@ -1,7 +1,7 @@
-# GitHub Actions: build the Astro site and publish it to GitHub Pages.
-# To enable: move this file to .github/workflows/github-pages.yml
-# (needs a token with the "workflow" scope: gh auth refresh -s workflow).
-name: Deploy to GitHub Pages
+# Build the Astro site and publish it to GitHub Pages on every push to main
+# (this includes every Save in Pages CMS). Preview mode is forced ON here:
+# noindex,nofollow on every page, robots.txt disallows all, no sitemap.
+name: Deploy preview to GitHub Pages
 
 on:
   push:
@@ -17,14 +17,20 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  PREVIEW: "true"
+  SITE_URL: https://mluckx.github.io/oru-labs
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: withastro/action@v6
+      - name: Build, check links and copy rules, upload
+        uses: withastro/action@v6
         with:
           node-version: 24
+          build-cmd: npm run build && npm run check:links
   deploy:
     needs: build
     runs-on: ubuntu-latest

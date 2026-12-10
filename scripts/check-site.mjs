@@ -18,12 +18,12 @@ const html = files.filter((f) => f.endsWith('.html'));
 const errors = []; const warn = [];
 const err = (f, m) => errors.push(`${f}: ${m}`);
 
-// Copy rules: the word list lives in scripts/copy-rules.local.json, which is NOT committed
-// (it names things that must never appear on the public site). Without it, only basic checks run.
-const rulesFile = 'scripts/copy-rules.local.json';
+// Copy rules: the full word list lives in scripts/copy-rules.local.json, which is NOT committed.
+// CI uses the committed, non-sensitive subset in scripts/copy-rules.ci.json.
+const rulesFile = existsSync('scripts/copy-rules.local.json') ? 'scripts/copy-rules.local.json' : 'scripts/copy-rules.ci.json';
 const BANNED = (existsSync(rulesFile) ? JSON.parse(readFileSync(rulesFile, 'utf8')) : ['\\u2014'])
   .map((p) => new RegExp(p, 'i'));
-if (!existsSync(rulesFile)) console.log('Note: scripts/copy-rules.local.json not found, using basic copy rules only.');
+console.log(`Copy rules: ${rulesFile} (${BANNED.length} patterns)`);
 
 const ids = {}; const pagesHtml = {};
 for (const f of html) {
