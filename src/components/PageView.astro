@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import Sections from './Sections.astro';
+import { getSettings, pagePath, plain } from '../lib/site';
+import { buildJsonLd } from '../lib/schema';
+const { entry } = Astro.props as { entry: any };
+const st = await getSettings();
+const d = entry.data;
+const path = pagePath(entry.id);
+---
+<Base
+  title={plain(d.seo.title, st)}
+  description={plain(d.seo.description, st)}
+  path={path}
+  noindex={!d.confirmed}
+  ogImage={d.seo.ogImage}
+  jsonld={buildJsonLd(entry, st)}
+>
+  <Hero hero={d.hero} crumb={entry.id === 'index' ? undefined : d.navLabel} concept={!d.confirmed} />
+  <Sections sections={d.sections} />
+</Base>

@@ -1,0 +1,458 @@
+# Pages CMS config: https://pagescms.org/docs
+# The editor for Oru Labs. Every save is a commit in the GitHub repo, and the site rebuilds.
+media:
+  input: src/media
+  output: /src/media
+  categories: [image]
+  rename: safe
+  maxsize: 8MB
+
+settings:
+  content:
+    merge: true
+
+components:
+  buttons:
+    label: Buttons
+    description: The first button is the big one. The others are text links. A link like `#book` jumps down the same page.
+    type: object
+    list: true
+    fields:
+      - { name: label, label: Button text, type: string, required: true }
+      - { name: href, label: Link, type: string, required: true, description: "Example: `/meeting-room-lisbon/` or `#book`" }
+  color:
+    label: Colour
+    type: select
+    options:
+      values:
+        - { value: slate, label: Slate blue }
+        - { value: green, label: Green }
+        - { value: brick, label: Brick red }
+        - { value: ochre, label: Ochre }
+  photo:
+    label: Photo
+    type: image
+    options: { extensions: [jpg, jpeg, png, webp, avif] }
+  photoAlt:
+    label: Photo description (for Google and blind visitors)
+    type: string
+    description: Say what is in the photo, in a few words.
+  photoPosition:
+    label: Photo focus point (optional)
+    type: string
+    description: "Which part stays visible when the photo is cropped. `50% 50%` is the middle. `50% 70%` is lower."
+  sectionId:
+    label: Section name in the link (optional)
+    type: string
+    description: "Short word, no spaces, like `faq`. Lets a button jump here with `#faq`."
+  panel:
+    label: Beige background
+    type: boolean
+  label:
+    label: Small label above (numbered)
+    type: string
+  title:
+    label: Title
+    type: string
+    description: Put words in *stars* to make them terracotta.
+  sub:
+    label: Short text under the title
+    type: text
+
+content:
+  - name: pages
+    label: Pages
+    icon: File01
+    type: collection
+    path: src/content/pages
+    format: yaml
+    filename: { template: "{primary}.yml", field: create }
+    operations: { delete: false, rename: false }
+    view:
+      fields: [navLabel, confirmed, seo.title]
+      primary: navLabel
+      sort: [order]
+      default: { sort: order, order: asc }
+    fields:
+      - name: navLabel
+        label: Page name (menu and breadcrumb)
+        type: string
+        required: true
+      - name: confirmed
+        label: Confirmed (page is live for Google)
+        type: boolean
+        description: "**Off** = concept: Google does not list the page, it is not in the sitemap, and it shows the pill *Concept, to confirm*. **On** = real offer. Before you switch it on, add the price and remove words like *to confirm*."
+      - name: order
+        label: Order in lists
+        type: number
+      - name: venue
+        label: This is the bookable room page
+        type: boolean
+        description: Only on for the Studio page. Adds the venue details for Google.
+      - name: seo
+        label: Google (title and description)
+        type: object
+        fields:
+          - { name: title, label: Page title in Google, type: string, required: true, description: About 50 to 60 characters. End with *| Oru Labs*. }
+          - { name: description, label: Page description in Google, type: text, required: true, description: About 140 to 160 characters. }
+          - { name: ogImage, label: Share image (optional), component: photo, description: Shown when the link is shared. Leave empty to use the default. }
+      - name: hero
+        label: Top of the page (hero)
+        type: object
+        fields:
+          - { name: eyebrow, label: Small text above the title, type: string }
+          - { name: title, label: Hero title (the H1), type: string, required: true, description: Put words in *stars* to make them terracotta. Use the main search words here. }
+          - { name: lead, label: Intro text, type: text }
+          - { name: buttons, component: buttons }
+          - { name: image, component: photo, label: Hero photo, required: true }
+          - { name: imageAlt, component: photoAlt, required: true }
+          - { name: imagePosition, component: photoPosition }
+          - { name: caption, label: Text under the photo, type: string }
+      - name: sections
+        label: Sections (drag to change the order)
+        type: block
+        list: true
+        blocks:
+          - name: intro
+            label: Big intro sentence
+            fields:
+              - { name: id, component: sectionId }
+              - { name: strong, label: Bold first sentence, type: text, required: true }
+              - { name: text, label: Rest of the text (grey), type: text }
+          - name: categories
+            label: Category tiles (homepage)
+            fields:
+              - { name: id, component: sectionId }
+              - { name: panel, component: panel }
+              - { name: label, component: label }
+              - { name: title, component: title }
+              - { name: sub, component: sub }
+              - name: items
+                label: Tiles
+                type: object
+                list: true
+                fields:
+                  - { name: title, label: Tile title, type: string, required: true }
+                  - { name: text, label: Tile text, type: text }
+                  - { name: meta, label: Extra line (bold), type: string }
+                  - { name: href, label: Link to page, type: string, required: true }
+                  - { name: linkLabel, label: Link text, type: string }
+                  - name: size
+                    label: Tile size
+                    type: select
+                    options: { values: [{ value: big, label: Big with photo }, { value: small, label: Small }, { value: half, label: Half width }] }
+                  - { name: color, component: color }
+                  - { name: badge, label: Badge (like Bookable now), type: string }
+                  - { name: kicker, label: Small label at the top, type: string }
+                  - { name: image, component: photo }
+                  - { name: imageAlt, component: photoAlt }
+                  - { name: imagePosition, component: photoPosition }
+          - name: glance
+            label: Studio at a glance (capacities from Settings)
+            fields:
+              - { name: id, component: sectionId }
+              - { name: panel, component: panel }
+              - { name: label, component: label }
+              - { name: title, component: title }
+              - { name: sub, component: sub }
+              - { name: buttons, component: buttons }
+          - name: why
+            label: Our why (values and quote from Settings)
+            fields:
+              - { name: id, component: sectionId }
+              - { name: panel, component: panel }
+              - { name: label, component: label }
+              - { name: title, component: title }
+              - { name: text, label: Big text, type: text }
+              - { name: showValues, label: Show the four value tiles, type: boolean }
+              - { name: showQuote, label: Show Valéria's quote, type: boolean }
+              - { name: buttons, component: buttons }
+          - name: setups
+            label: Room set-ups with photos
+            fields:
+              - { name: id, component: sectionId }
+              - { name: panel, component: panel }
+              - { name: label, component: label }
+              - { name: title, component: title }
+              - name: items
+                label: Set-ups
+                type: object
+                list: true
+                fields:
+                  - { name: name, label: Name, type: string, required: true }
+                  - { name: detail, label: Detail (like 8 people, one table), type: string }
+                  - { name: color, component: color }
+                  - { name: image, component: photo, required: true }
+                  - { name: imageAlt, component: photoAlt, required: true }
+                  - { name: imagePosition, component: photoPosition }
+          - name: marquee
+            label: Moving word band
+            fields:
+              - { name: words, label: Words, type: string, list: true }
+          - name: uses
+            label: What it is for (photo and 4 tiles)
+            fields:
+              - { name: id, component: sectionId }
+              - { name: panel, component: panel }
+              - { name: label, component: label }
+              - { name: title, component: title }
+              - { name: linkLabel, label: Booking link text, type: string }
+              - { name: image, component: photo, required: true }
+              - { name: imageAlt, component: photoAlt, required: true }
+              - { name: imagePosition, component: photoPosition }
+              - name: tiles
+                label: Tiles
+                type: object
+                list: { max: 4 }
+                fields:
+                  - { name: title, label: Title, type: string, required: true }
+                  - { name: kicker, label: Small bold line, type: string }
+                  - { name: text, label: Text, type: string }
+                  - { name: color, component: color, required: true }
+          - name: view
+            label: Big view photo
+            fields:
+              - { name: id, component: sectionId }
+              - { name: panel, component: panel }
+              - { name: label, component: label }
+              - { name: title, component: title }
+              - { name: sub, component: sub }
+              - { name: image, component: photo, required: true }
+              - { name: imageAlt, component: photoAlt, required: true }
+              - { name: imagePosition, component: photoPosition }
+          - name: price
+            label: Price (amount from Settings)
+            fields:
+              - { name: id, component: sectionId }
+              - { name: panel, component: panel }
+              - { name: label, component: label }
+              - { name: title, component: title }
+              - name: tags
+                label: Small tags
+                type: object
+                list: true
+                fields:
+                  - { name: text, label: Text, type: string, required: true }
+                  - { name: color, component: color }
+              - name: rows
+                label: What is included
+                type: object
+                list: true
+                fields:
+                  - { name: name, label: Item, type: string, required: true }
+                  - { name: value, label: Value, type: string, required: true }
+          - name: cards
+            label: Cards (offers and ideas)
+            fields:
+              - { name: id, component: sectionId }
+              - { name: panel, component: panel }
+              - { name: label, component: label }
+              - { name: title, component: title }
+              - { name: sub, component: sub }
+              - name: items
+                label: Cards
+                type: object
+                list: true
+                fields:
+                  - { name: title, label: Card title, type: string, required: true }
+                  - { name: text, label: Card text, type: text }
+                  - { name: concept, label: Show the pill "Concept, to confirm", type: boolean, description: Keep this on until the offer is real and has a price. }
+                  - { name: href, label: Link (optional), type: string }
+                  - { name: linkLabel, label: Link text, type: string }
+          - name: faq
+            label: FAQ (questions and answers)
+            fields:
+              - { name: id, component: sectionId }
+              - { name: panel, component: panel }
+              - { name: label, component: label }
+              - { name: title, component: title }
+              - name: items
+                label: Questions
+                type: object
+                list: true
+                fields:
+                  - { name: question, label: Question, type: string, required: true }
+                  - { name: answer, label: Answer, type: text, required: true }
+          - name: rule
+            label: Room rule line
+            fields:
+              - { name: id, component: sectionId }
+              - { name: label, label: Small label, type: string }
+              - { name: text, label: Text (black), type: string, required: true }
+              - { name: accent, label: Text (colour), type: string }
+          - name: cta
+            label: Booking band (terracotta)
+            fields:
+              - { name: id, component: sectionId, description: "Keep `book` so the Book buttons land here." }
+              - { name: title, label: Big title, type: string, required: true, description: Put words in *stars* for the italic serif. }
+              - { name: text, label: Text, type: text }
+              - { name: buttonLabel, label: Button text, type: string }
+          - name: related
+            label: Keep exploring (links to other pages)
+            fields:
+              - { name: id, component: sectionId }
+              - { name: panel, component: panel }
+              - { name: label, component: label }
+              - { name: title, component: title }
+              - name: items
+                label: Links
+                type: object
+                list: { max: 3 }
+                fields:
+                  - { name: kicker, label: Small label, type: string }
+                  - { name: title, label: Title, type: string, required: true }
+                  - { name: text, label: Text, type: string }
+                  - { name: href, label: Link, type: string, required: true }
+          - name: two
+            label: Photo and text side by side
+            fields:
+              - { name: id, component: sectionId }
+              - { name: panel, component: panel }
+              - { name: label, component: label }
+              - { name: title, component: title }
+              - { name: sub, component: sub }
+              - { name: image, component: photo, required: true }
+              - { name: imageAlt, component: photoAlt, required: true }
+              - { name: imagePosition, component: photoPosition }
+              - name: imageSide
+                label: Photo side
+                type: select
+                options: { values: [left, right] }
+              - name: items
+                label: Text blocks
+                type: object
+                list: true
+                fields:
+                  - { name: title, label: Title, type: string, required: true }
+                  - { name: text, label: Text, type: text, required: true }
+          - name: list
+            label: Simple list (name and value)
+            fields:
+              - { name: id, component: sectionId }
+              - { name: panel, component: panel }
+              - { name: label, component: label }
+              - { name: title, component: title }
+              - name: rows
+                label: Rows
+                type: object
+                list: true
+                fields:
+                  - { name: name, label: Name, type: string, required: true }
+                  - { name: value, label: Value, type: string, required: true }
+              - { name: buttons, component: buttons }
+          - name: values
+            label: Our values (tiles from Settings, plus text and photo)
+            fields:
+              - { name: id, component: sectionId }
+              - { name: panel, component: panel }
+              - { name: label, component: label }
+              - { name: title, component: title }
+              - { name: showTiles, label: Show the four value tiles, type: boolean }
+              - { name: image, component: photo }
+              - { name: imageAlt, component: photoAlt }
+              - { name: imagePosition, component: photoPosition }
+              - name: items
+                label: Text blocks
+                type: object
+                list: true
+                fields:
+                  - { name: title, label: Title, type: string, required: true }
+                  - { name: text, label: Text, type: text, required: true }
+          - name: quote
+            label: Valéria's quote (text from Settings)
+            fields:
+              - { name: id, component: sectionId }
+              - { name: panel, component: panel }
+              - { name: label, component: label }
+              - { name: title, component: title }
+          - name: link
+            label: Title, text and buttons
+            fields:
+              - { name: id, component: sectionId }
+              - { name: panel, component: panel }
+              - { name: label, component: label }
+              - { name: title, component: title }
+              - { name: sub, component: sub }
+              - { name: buttons, component: buttons }
+          - name: guestlist
+            label: Guest list form (placeholder)
+            fields:
+              - { name: id, component: sectionId }
+              - { name: panel, component: panel }
+              - { name: label, component: label }
+              - { name: title, component: title }
+              - { name: sub, component: sub }
+              - { name: buttonLabel, label: Button text, type: string }
+              - { name: note, label: Small note, type: string }
+
+  - name: settings
+    label: Settings (price, hours, capacities)
+    icon: Settings01
+    type: file
+    path: src/content/site/settings.yml
+    format: yaml
+    fields:
+      - { name: siteUrl, label: Website address, type: string, required: true, description: "Now the preview: `https://mluckx.github.io/oru-labs`. Later the real domain." }
+      - { name: preview, label: Preview mode (hidden from Google), type: boolean, description: "**On** = no page is listed in Google. Switch **off** only at launch." }
+      - { name: siteName, label: Brand name, type: string, required: true }
+      - { name: tagline, label: Footer tagline, type: string }
+      - { name: location, label: Location line, type: string, description: "Keep it to the area. No street address." }
+      - { name: area, label: Area, type: string }
+      - name: price
+        label: Price
+        type: object
+        fields:
+          - { name: amount, label: Price per hour, type: number, required: true, description: "Fills every {price} on the site." }
+          - { name: currency, label: Currency code, type: string }
+          - { name: symbol, label: Currency sign, type: string }
+          - { name: unit, label: Per, type: string }
+          - { name: vatNote, label: VAT note, type: string }
+      - name: hours
+        label: Opening hours
+        type: object
+        fields:
+          - { name: opens, label: Opens, type: string, description: "Like `9:00`. Fills every {hours}." }
+          - { name: closes, label: Closes, type: string, description: "Like `22:00`." }
+          - { name: label, label: Days text, type: string }
+      - name: capacities
+        label: Capacities
+        type: object
+        list: true
+        description: "Fills every {capacities} and the capacity numbers."
+        fields:
+          - { name: number, label: Number shown, type: string, required: true }
+          - { name: label, label: Set-up name, type: string, required: true }
+          - { name: max, label: Max people (number only), type: number, required: true }
+          - { name: color, component: color, required: true }
+      - { name: amenities, label: Amenities, type: string, list: true }
+      - name: booking
+        label: Booking
+        type: object
+        fields:
+          - { name: url, label: Booking link, type: string, required: true, description: "Placeholder now. Later: a booking page or a `mailto:` link." }
+          - { name: buttonLabel, label: Booking button text, type: string }
+          - { name: placeholderNote, label: Small note under the button, type: string, description: Empty it when booking really works. }
+      - name: nav
+        label: Menu
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Menu text, type: string, required: true }
+          - { name: href, label: Link, type: string, required: true }
+      - name: values
+        label: Our four values (tiles)
+        type: object
+        list: { max: 4 }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: kicker, label: Small bold line, type: string, required: true }
+          - { name: text, label: Text, type: string, required: true }
+          - { name: color, component: color, required: true }
+      - name: quote
+        label: Valéria's quote
+        type: object
+        fields:
+          - { name: line, label: Big quote line, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: name, label: Name and role, type: string }
+      - { name: footerNote, label: Small footer note, type: string }

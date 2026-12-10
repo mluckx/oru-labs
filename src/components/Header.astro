@@ -1,0 +1,21 @@
+---
+import { getSettings, u } from '../lib/site';
+const { path } = Astro.props as { path: string };
+const st = await getSettings();
+const cur = (href: string) => (href === path ? 'page' : undefined);
+---
+<header class="top">
+  <a class="logo" href={u("/")}><img src={u("/logo/oru-labs-swap-cream.svg")} alt="Oru Labs" width="141" height="30"></a>
+  <span class="adr">{st.location}</span>
+  <nav class="nav" aria-label="Main">
+    {st.nav.map((n) => <a href={u(n.href)} aria-current={cur(n.href)}>{n.label}</a>)}
+  </nav>
+  <a class="btn book" href={u(st.booking.url)}>{st.booking.buttonLabel}</a>
+  <details class="menu">
+    <summary aria-label="Menu"><span class="bars" aria-hidden="true"><i></i><i></i></span>Menu</summary>
+    <nav class="panel-m" aria-label="Mobile">
+      {st.nav.map((n) => <a href={u(n.href)} aria-current={cur(n.href)}>{n.label}</a>)}
+      <a class="btn" href={u(st.booking.url)}>{st.booking.buttonLabel}</a>
+    </nav>
+  </details>
+</header>

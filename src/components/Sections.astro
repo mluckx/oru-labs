@@ -1,0 +1,170 @@
+---
+import Photo from './Photo.astro';
+import { getSettings, getPages, pagePath, fill, accent, u } from '../lib/site';
+const { sections } = Astro.props as { sections: any[] };
+const st = await getSettings();
+const pages = await getPages();
+const isConcept = (href: string) => {
+  const p = pages.find((x) => pagePath(x.id) === href.split('#')[0]);
+  return p ? !p.data.confirmed : false;
+};
+const f = (s?: string) => fill(s, st);
+const a = (s?: string, cls?: string) => accent(s, st, cls);
+const cls = (b: any, extra = '') => ['sec', b.panel && 'panel', extra].filter(Boolean).join(' ');
+const pill = 'Concept, to confirm';
+---
+{sections.map((b) => {
+  switch (b._block) {
+    case 'categories': return (
+      <section class={cls(b)} id={b.id}>
+        <div class="sh">{b.label && <span class="k">{b.label}</span>}<h2 set:html={a(b.title)} />{b.sub && <p class="sub">{f(b.sub)}</p>}</div>
+        <div class="cats">
+          {b.items.map((it: any) => it.size === 'big' ? (
+            <a class="cat cat-studio" href={u(it.href)}>
+              {it.image && <div class="bg"><Photo src={it.image} alt={it.imageAlt ?? ''} position={it.imagePosition} sizes="(max-width: 900px) 100vw, 66vw" /></div>}
+              <div class="top-row">{it.badge && <span class="badge">{it.badge}</span>}{isConcept(it.href) && <span class="pill">{pill}</span>}</div>
+              <div><h3>{it.title}</h3>{it.text && <p>{f(it.text)}</p>}{it.meta && <p class="meta">{f(it.meta)}</p>}{it.linkLabel && <span class="go">{it.linkLabel}</span>}</div>
+            </a>
+          ) : (
+            <a class={`cat ${it.size === 'half' ? 'cat-h' : 'cat-s'} t-${it.color ?? 'slate'}`} href={u(it.href)}>
+              <div>{isConcept(it.href) ? <span class="pill">{pill}</span> : it.kicker ? <span class="k">{it.kicker}</span> : it.badge ? <span class="badge">{it.badge}</span> : null}</div>
+              <div><h3>{it.title}</h3>{it.text && <p>{f(it.text)}</p>}{it.linkLabel && <span class="go">{it.linkLabel}</span>}</div>
+            </a>
+          ))}
+        </div>
+      </section>);
+    case 'glance': return (
+      <section class={cls(b, 'studio-glance')} id={b.id}>
+        <div class="sh">{b.label && <span class="k">{b.label}</span>}<h2 set:html={a(b.title)} />{b.sub && <p class="sub">{f(b.sub)}</p>}</div>
+        <div class="facts">{st.capacities.map((c) => <div><b>{c.number}</b><span><i class={`dot d-${c.color}`}></i>{c.label}</span></div>)}</div>
+        {b.buttons.length > 0 && <div class="cta-row" style="margin-top:34px">{b.buttons.map((x: any, i: number) => <a class={i === 0 ? 'btn' : 'lnk'} href={u(x.href)}>{x.label}</a>)}</div>}
+      </section>);
+    case 'why': return (
+      <section class={cls(b)} id={b.id}>
+        <div class="sh">{b.label && <span class="k">{b.label}</span>}<h2 set:html={a(b.title)} /></div>
+        {b.text && <p class="leadbig">{f(b.text)}</p>}
+        {b.showValues && <div class="vals">{st.values.map((v) => <div class={`tile t-${v.color}`}><h3>{v.title}</h3><p><b>{v.kicker}</b><span>{v.text}</span></p></div>)}</div>}
+        {b.showQuote && <figure class="quote"><blockquote><q>“{st.quote.line}”</q></blockquote><figcaption><p>{st.quote.text}</p><cite>{st.quote.name}</cite></figcaption></figure>}
+        {b.buttons.length > 0 && <div class="cta-row" style="margin-top:34px">{b.buttons.map((x: any) => <a class="lnk" href={u(x.href)}>{x.label}</a>)}</div>}
+      </section>);
+    case 'cta': return (
+      <section class="cta" id={b.id}>
+        <h2 set:html={a(b.title, 'it')} />
+        <div class="b">{b.text && <p>{f(b.text)}</p>}<a class="btn w" href={u(st.booking.url)}>{b.buttonLabel ?? st.booking.buttonLabel}</a>{st.booking.placeholderNote && <span class="fine">{st.booking.placeholderNote}</span>}</div>
+      </section>);
+    case 'intro': return (
+      <section class={cls({ panel: true }, 'intro')} id={b.id}>
+        <p><b>{f(b.strong)}</b> {b.text && <span>{f(b.text)}</span>}</p>
+      </section>);
+    case 'setups': return (
+      <section class={cls(b)} id={b.id}>
+        <div class="sh">{b.label && <span class="k">{b.label}</span>}<h2 set:html={a(b.title)} /></div>
+        <div class="grid2">{b.items.map((it: any) => (
+          <a class="pj" href={u(st.booking.url)}>
+            <div class="im"><Photo src={it.image} alt={it.imageAlt} position={it.imagePosition} sizes="(max-width: 900px) 100vw, 50vw" /></div>
+            <div class="cp">{it.color && <i class={`dot d-${it.color}`}></i>}{it.name}{it.detail && <span>, {f(it.detail)}</span>}</div>
+          </a>))}
+        </div>
+      </section>);
+    case 'marquee': {
+      const words = [...b.words, ...b.words];
+      const dots = ['slate', 'green', 'brick', 'ochre'];
+      return (<div class="mq" aria-hidden="true"><div>{words.map((w: string, i: number) => <><span class={i === 0 ? 'on' : undefined}>{w}</span><i class={`dot d-${dots[i % 4]}`}></i></>)}</div></div>);
+    }
+    case 'uses': return (
+      <section class={cls(b)} id={b.id}>
+        <div class="sh">{b.label && <span class="k">{b.label}</span>}<h2 set:html={a(b.title)} />{b.linkLabel && <a class="lnk" href={u(st.booking.url)}>{b.linkLabel}</a>}</div>
+        <div class="usewrap">
+          <div class="ph"><Photo src={b.image} alt={b.imageAlt} position={b.imagePosition} sizes="(max-width: 900px) 100vw, 42vw" /></div>
+          <div class="tiles">{b.tiles.map((t: any) => <div class={`tile t-${t.color}`}><h3>{t.title}</h3><p>{t.kicker && <b>{f(t.kicker)}</b>}{t.text && <span>{f(t.text)}</span>}</p></div>)}</div>
+        </div>
+      </section>);
+    case 'view': return (
+      <section class={cls(b, 'view')} id={b.id}>
+        <div class="sh">{b.label && <span class="k">{b.label}</span>}<h2 set:html={a(b.title)} />{b.sub && <p class="sub">{f(b.sub)}</p>}</div>
+        <div class="box"><Photo src={b.image} alt={b.imageAlt} position={b.imagePosition} sizes="100vw" /></div>
+      </section>);
+    case 'price': return (
+      <section class={cls(b, 'pr')} id={b.id}>
+        <div class="sh">{b.label && <span class="k">{b.label}</span>}<h2 set:html={a(b.title)} /></div>
+        <div class="row">
+          <p class="amt">{f('{price}')}<small>per {st.price.unit}</small></p>
+          <div>
+            {b.tags.length > 0 && <div class="tags">{b.tags.map((t: any) => <span>{t.color && <i class={`dot d-${t.color}`}></i>}{f(t.text)}</span>)}</div>}
+            <ul class="lst">{b.rows.map((r: any) => <li><span>{f(r.name)}</span><span>{f(r.value)}</span></li>)}</ul>
+          </div>
+        </div>
+      </section>);
+    case 'cards': return (
+      <section class={cls(b)} id={b.id}>
+        <div class="sh">{b.label && <span class="k">{b.label}</span>}<h2 set:html={a(b.title)} />{b.sub && <p class="sub">{f(b.sub)}</p>}</div>
+        <div class="cards">{b.items.map((c: any) => {
+          const inner = <>{c.concept && <div><span class="pill">{pill}</span></div>}<h3>{f(c.title)}</h3>{c.text && <p>{f(c.text)}</p>}{c.href && c.linkLabel && <span class="lnk">{c.linkLabel}</span>}</>;
+          return c.href ? <a class="card" href={u(c.href)}>{inner}</a> : <div class="card">{inner}</div>;
+        })}</div>
+      </section>);
+    case 'faq': return (
+      <section class={cls(b)} id={b.id}>
+        <div class="faqwrap">
+          <div class="sh">{b.label && <span class="k">{b.label}</span>}<h2 set:html={a(b.title)} />{b.sub && <p class="sub">{f(b.sub)}</p>}</div>
+          <div class="faq">{b.items.map((q: any) => <div><h3>{f(q.question)}</h3><p>{f(q.answer)}</p></div>)}</div>
+        </div>
+      </section>);
+    case 'rule': return (
+      <section class={cls(b, 'rule')} id={b.id}>
+        {b.label && <span class="k">{b.label}</span>}
+        <p>{f(b.text)} {b.accent && <span>{f(b.accent)}</span>}</p>
+      </section>);
+    case 'related': return (
+      <section class={cls(b, 'rel')} id={b.id}>
+        <div class="sh">{b.label && <span class="k">{b.label}</span>}<h2 set:html={a(b.title)} /></div>
+        <div class="rels">{b.items.map((r: any) => <a class="rel-c" href={u(r.href)}>{r.kicker && <span class="k">{r.kicker}</span>}<b>{f(r.title)}</b>{r.text && <span>{f(r.text)}</span>}</a>)}</div>
+      </section>);
+    case 'two': {
+      const pic = <div class="ph"><Photo src={b.image} alt={b.imageAlt} position={b.imagePosition} sizes="(max-width: 900px) 100vw, 50vw" /></div>;
+      const txt = <div class="two-t">{b.items.map((it: any) => <div><b>{f(it.title)}</b><p>{f(it.text)}</p></div>)}</div>;
+      return (
+        <section class={cls(b)} id={b.id}>
+          <div class="sh">{b.label && <span class="k">{b.label}</span>}<h2 set:html={a(b.title)} />{b.sub && <p class="sub">{f(b.sub)}</p>}</div>
+          <div class="two">{b.imageSide === 'right' ? <>{txt}{pic}</> : <>{pic}{txt}</>}</div>
+        </section>);
+    }
+    case 'list': return (
+      <section class={cls(b)} id={b.id}>
+        <div class="sh">{b.label && <span class="k">{b.label}</span>}<h2 set:html={a(b.title)} /></div>
+        <ul class="lst">{b.rows.map((r: any) => <li><span>{f(r.name)}</span><span>{f(r.value)}</span></li>)}</ul>
+        {b.buttons.length > 0 && <div class="cta-row" style="margin-top:34px">{b.buttons.map((x: any, i: number) => <a class={i === 0 ? 'btn' : 'lnk'} href={u(x.href)}>{x.label}</a>)}</div>}
+      </section>);
+    case 'values': return (
+      <section class={cls(b)} id={b.id}>
+        <div class="sh">{b.label && <span class="k">{b.label}</span>}<h2 set:html={a(b.title)} /></div>
+        {b.showTiles && <div class="vals">{st.values.map((v) => <div class={`tile t-${v.color}`}><h3>{v.title}</h3><p><b>{v.kicker}</b><span>{v.text}</span></p></div>)}</div>}
+        {b.items.length > 0 && (
+          <div class="two" style="margin-top:clamp(30px,4vw,60px)">
+            <div class="two-t">{b.items.map((it: any) => <div><b>{f(it.title)}</b><p>{f(it.text)}</p></div>)}</div>
+            {b.image && <div class="ph"><Photo src={b.image} alt={b.imageAlt ?? ''} position={b.imagePosition} sizes="(max-width: 900px) 100vw, 50vw" /></div>}
+          </div>)}
+      </section>);
+    case 'quote': return (
+      <section class={cls(b)} id={b.id}>
+        <div class="sh">{b.label && <span class="k">{b.label}</span>}<h2 set:html={a(b.title)} /></div>
+        <figure class="quote"><blockquote><q>“{st.quote.line}”</q></blockquote><figcaption><p>{st.quote.text}</p><cite>{st.quote.name}</cite></figcaption></figure>
+      </section>);
+    case 'link': return (
+      <section class={cls(b)} id={b.id}>
+        <div class="sh">{b.label && <span class="k">{b.label}</span>}<h2 set:html={a(b.title)} />{b.sub && <p class="sub">{f(b.sub)}</p>}</div>
+        {b.buttons.length > 0 && <div class="cta-row">{b.buttons.map((x: any, i: number) => <a class={i === 0 ? 'btn' : 'lnk'} href={u(x.href)}>{x.label}</a>)}</div>}
+      </section>);
+    case 'guestlist': return (
+      <section class={cls(b)} id={b.id}>
+        <div class="sh">{b.label && <span class="k">{b.label}</span>}<h2 set:html={a(b.title)} />{b.sub && <p class="sub">{f(b.sub)}</p>}</div>
+        <form class="field" aria-describedby={`${b.id}-note`}>
+          <label>Your name<input type="text" name="name" autocomplete="name" disabled placeholder="Placeholder"></label>
+          <label>Email<input type="email" name="email" autocomplete="email" disabled placeholder="Placeholder"></label>
+          <button class="btn" type="button" disabled>{b.buttonLabel ?? 'Add me to the guest list'}</button>
+        </form>
+        {b.note && <p class="fine" id={`${b.id}-note`} style="margin-top:12px">{b.note}</p>}
+      </section>);
+    default: return null;
+  }
+})}

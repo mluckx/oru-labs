@@ -1,0 +1,88 @@
+# Start page (the address "/"). Words in *stars* get the accent colour.
+navLabel: Oru Labs
+confirmed: true
+order: 0
+seo:
+  title: Oru Labs | Meeting Room and Slow Gatherings in Graça, Lisbon
+  description: Oru Labs is a room above Lisbon with one of the best views in the city. Book the meeting room in Graça, or explore slow living, tastings and small gatherings.
+hero:
+  eyebrow: Oru Labs, Graça, Lisbon
+  title: Come offline. *Come back to the roots.*
+  lead: Oru Labs is a room above Lisbon with one of the best views in the city, in Graça. Book the studio for meetings and workshops today, and explore slow living, tastings and small gatherings with us.
+  buttons:
+    - label: Book the studio
+      href: /meeting-room-lisbon/#book
+    - label: Explore the concept
+      href: "#categories"
+  image: /src/media/oru-room.webp
+  imageAlt: Wooden table by open glass doors with a view over Lisbon
+  imagePosition: 50% 55%
+  caption: "Open daily, {hours}. Studio: {price} per hour excl. VAT."
+sections:
+  - _block: categories
+    id: categories
+    label: Explore
+    title: Five ways into *Oru Labs*
+    sub: "One room above Lisbon, with one clear offer today: the studio. The rest is the concept we are shaping."
+    items:
+      - title: Studio
+        size: big
+        href: /meeting-room-lisbon/
+        badge: Bookable now
+        text: "A bright meeting room and workshop space in Graça, with a terrace view. {capacities}."
+        meta: "{price} per hour excl. VAT. Open daily, {hours}."
+        linkLabel: Book the studio
+        image: /src/media/oru-table.webp
+        imageAlt: Oval wooden table in front of open glass doors
+        imagePosition: 50% 62%
+      - title: Tastings
+        size: small
+        color: brick
+        href: /tastings-lisbon/
+        text: A cacao welcome, and Portuguese wine with Ecuadorian chocolate.
+        linkLabel: Explore tastings
+      - title: Slow living
+        size: small
+        color: green
+        href: /slow-living-lisbon/
+        kicker: Our concept
+        text: Come offline. Come back to the roots. Our why, in short.
+        linkLabel: Read our why
+      - title: Gatherings
+        size: half
+        color: slate
+        href: /small-gatherings-lisbon/
+        text: One evening, one long table, six seats, with the light over the city.
+        linkLabel: Explore gatherings
+      - title: Hands-on
+        size: half
+        color: ochre
+        href: /hands-on-workshops-lisbon/
+        text: Learn a Latin American classic with your hands, then share it.
+        linkLabel: Explore hands-on
+  - _block: glance
+    id: studio
+    panel: true
+    label: The studio, at a glance
+    title: A meeting room in Lisbon, with a view
+    sub: Meetings, brainstorms, afterworks, small workshops and team offsites in Graça. WiFi, screen-share TV, kitchen and lift. {price} per hour excl. VAT.
+    buttons:
+      - label: Book the studio
+        href: /meeting-room-lisbon/#book
+      - label: See the meeting room
+        href: /meeting-room-lisbon/
+  - _block: why
+    id: why
+    label: Our why
+    title: Come offline. *Come back to the roots.*
+    text: "Lisbon is beautiful, and still hard to belong to. So we opened a room with a view we never get tired of: a long table, the light over the city, and a few people worth meeting."
+    showValues: true
+    showQuote: true
+    buttons:
+      - label: Read about slow living
+        href: /slow-living-lisbon/
+  - _block: cta
+    id: book
+    title: Start with a meeting. *Stay for the view.*
+    text: "Book the studio for your next meeting, brainstorm or workshop. Booking flow placeholder: pick a day and a time, and we confirm."
+    buttonLabel: Book the studio

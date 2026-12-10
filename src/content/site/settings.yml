@@ -1,0 +1,95 @@
+# Site settings. One place for things used on many pages.
+# Words in {curly brackets} in page text get filled in from here:
+#   {price} -> the price, like "€60"
+#   {hours} -> the opening hours, like "9:00 to 22:00"
+#   {capacities} -> "Boardroom 4 to 6, standing 14, theatre 10, workshop 8"
+
+# Website address. NOW: GitHub Pages preview. LATER: the real domain, e.g. https://oru-labs.com
+siteUrl: https://mluckx.github.io/oru-labs
+# Preview mode ON = hidden from Google (noindex,nofollow, robots.txt blocks all). Set to false at launch.
+preview: true
+siteName: Oru Labs
+tagline: A room above Lisbon, for good work and slow evenings.
+location: Graça, near Miradouro da Senhora do Monte
+area: Graça, Lisbon
+
+price:
+  amount: 60
+  currency: EUR
+  symbol: "€"
+  unit: hour
+  vatNote: excl. VAT
+
+hours:
+  opens: "9:00"
+  closes: "22:00"
+  label: Open daily
+
+capacities:
+  - number: 4 to 6
+    label: Boardroom
+    max: 6
+    color: slate
+  - number: "14"
+    label: Standing
+    max: 14
+    color: green
+  - number: "10"
+    label: Theatre
+    max: 10
+    color: brick
+  - number: "8"
+    label: Workshop
+    max: 8
+    color: ochre
+
+amenities:
+  - WiFi
+  - Screen-share TV
+  - Kitchen
+  - Lift
+  - Terrace with view
+
+booking:
+  # PLACEHOLDER. Put the real booking link or a mailto: link here later.
+  url: /meeting-room-lisbon/#book
+  buttonLabel: Book the studio
+  placeholderNote: Nothing is sent yet. Booking link is a placeholder.
+
+nav:
+  - label: Studio
+    href: /meeting-room-lisbon/
+  - label: Tastings
+    href: /tastings-lisbon/
+  - label: Slow living
+    href: /slow-living-lisbon/
+  - label: Gatherings
+    href: /small-gatherings-lisbon/
+  - label: Hands-on
+    href: /hands-on-workshops-lisbon/
+
+values:
+  - title: Offline
+    kicker: Phones down
+    text: Real presence, so the work goes deeper.
+    color: slate
+  - title: Roots
+    kicker: Rituals
+    text: Recipes and rituals carried across borders.
+    color: green
+  - title: Artisan
+    kicker: By hand
+    text: Made by hand, by people we know.
+    color: brick
+  - title: Small groups
+    kicker: By name
+    text: Everyone heard, everyone known by name.
+    color: ochre
+
+quote:
+  # TO CONFIRM with Valéria before going public.
+  line: I wanted a way back to what is real.
+  text: Cacao has been shared around tables for centuries where I come from, and I want to bring that spirit into this room. Slow sessions, honest conversations, and the kind of connection that stays with you after you leave.
+  name: Valéria, host at Oru Labs
+
+footerNote: Preview version. Not the final website.

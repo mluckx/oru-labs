@@ -1,0 +1,70 @@
+# Concept page. Set confirmed to true only when the offer is real.
+navLabel: Gatherings
+confirmed: false
+order: 4
+seo:
+  title: Small Gatherings in Lisbon for Six, with a View | Oru Labs
+  description: "Concept in progress: small, quiet gatherings for six at one long table with a view in Graça, Lisbon. By invitation, to be confirmed."
+hero:
+  eyebrow: Gatherings, concept
+  title: Small gatherings in Lisbon, *six seats* at one table
+  lead: One evening, one long table, six guests, with the light over the city in Graça. A concept we are shaping, quiet and by invitation. Nothing is confirmed yet.
+  buttons:
+    - label: Join the guest list
+      href: "#guestlist"
+    - label: See the idea
+      href: "#format"
+  image: /src/media/oru-terrace-tall.webp
+  imageAlt: Terrace and room seen from outside
+  imagePosition: 50% 60%
+  caption: Graça, near Miradouro da Senhora do Monte
+sections:
+  - _block: intro
+    id: concept
+    strong: One evening, one table, six guests.
+    text: "Small gatherings are a concept we are shaping: artisan food, traditions from many countries, and people who share your ambitions. Quiet, by invitation, and not confirmed yet."
+  - _block: cards
+    id: format
+    label: The idea
+    title: Small gatherings in Lisbon for six
+    items:
+      - title: Six seats, one long table
+        text: Everyone heard, everyone known by name. Seats are offered to the guest list first.
+        concept: true
+      - title: "An example evening: Vision Board 2027"
+        text: For ambitious, grounded women building something of their own. Date, format and price to be set.
+        concept: true
+  - _block: guestlist
+    id: guestlist
+    panel: true
+    label: The guest list
+    title: Request an invitation
+    sub: Tell us a little about yourself. We reply personally, and guest list members hear about each new evening first.
+    buttonLabel: Add me to the guest list
+    note: Placeholder form. Nothing is sent yet.
+  - _block: link
+    id: room-link
+    label: The room
+    title: Gatherings take place in the studio
+    sub: The same meeting room and terrace you can book today, set for one long table.
+    buttons:
+      - label: Book the studio
+        href: /meeting-room-lisbon/#book
+      - label: See the meeting room
+        href: /meeting-room-lisbon/
+  - _block: related
+    label: Also at Oru Labs
+    title: Keep exploring
+    items:
+      - kicker: Studio
+        title: Meeting room in Lisbon
+        text: "{price} per hour excl. VAT, open daily."
+        href: /meeting-room-lisbon/
+      - kicker: Slow living
+        title: Offline, roots, artisan
+        text: Our why, in short.
+        href: /slow-living-lisbon/
+      - kicker: Hands-on
+        title: Cooking workshops with a view
+        text: A concept, to confirm.
+        href: /hands-on-workshops-lisbon/

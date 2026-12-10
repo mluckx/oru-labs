@@ -1,0 +1,24 @@
+---
+import Photo from './Photo.astro';
+import { getSettings, fill, accent, u } from '../lib/site';
+const { hero, crumb, concept } = Astro.props as { hero: any; crumb?: string; concept: boolean };
+const st = await getSettings();
+---
+<section class="hero" id="top">
+  <div class="hero-t">
+    {crumb && (
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href={u("/")}>{st.siteName}</a></li><li aria-current="page">{crumb}</li></ol></nav>
+    )}
+    {hero.eyebrow && <p class="eyebrow">{fill(hero.eyebrow, st)}</p>}
+    <h1 set:html={accent(hero.title, st)} />
+    {concept && <p class="heropill"><span class="pill">Concept, to confirm</span></p>}
+    {hero.lead && <p class="lead">{fill(hero.lead, st)}</p>}
+    {hero.buttons.length > 0 && (
+      <div class="cta-row">{hero.buttons.map((x: any, i: number) => <a class={i === 0 ? 'btn' : 'lnk'} href={u(x.href)}>{x.label}</a>)}</div>
+    )}
+  </div>
+  <figure class="hero-i">
+    <div class="ph"><Photo src={hero.image} alt={hero.imageAlt} position={hero.imagePosition} sizes="(max-width: 900px) 100vw, 50vw" eager /></div>
+    {hero.caption && <figcaption>{fill(hero.caption, st)}</figcaption>}
+  </figure>
+</section>

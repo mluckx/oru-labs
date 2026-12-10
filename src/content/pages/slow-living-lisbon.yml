@@ -1,0 +1,72 @@
+navLabel: Slow living
+confirmed: true
+order: 3
+seo:
+  title: "Slow Living in Lisbon: Offline, Roots, Artisan | Oru Labs"
+  description: "Slow living at Oru Labs in Graça, Lisbon: come offline, come back to the roots. A quiet room with a view, made by hand, for small groups."
+hero:
+  eyebrow: Slow living, our why
+  title: Slow living in Lisbon, *a room above the city*
+  lead: Come offline. Come back to the roots. Oru Labs is a quiet room with a view in Graça, built around phones down, real presence and a few people worth meeting.
+  buttons:
+    - label: Book the studio
+      href: /meeting-room-lisbon/#book
+    - label: Read our why
+      href: "#why"
+  image: /src/media/oru-flowers.webp
+  imageAlt: Dried flowers and plants beside the table
+  imagePosition: 20% 60%
+  caption: Graça, near Miradouro da Senhora do Monte
+sections:
+  - _block: intro
+    id: why
+    strong: Come offline. Come back to the roots.
+    text: "Lisbon is beautiful, and still hard to belong to. So we opened a room with a view we never get tired of: a long table, the light over the city, and a few people worth meeting."
+  - _block: values
+    id: values
+    label: Four values
+    title: Offline, roots, artisan, small groups
+    showTiles: true
+    image: /src/media/oru-flowers.webp
+    imageAlt: Dried flowers and plants beside the table
+    imagePosition: 20% 60%
+    items:
+      - title: Offline
+        text: Phones down, real presence. Work goes deeper when nobody is half somewhere else.
+      - title: Roots
+        text: Recipes and rituals carried across borders, shared around one table.
+      - title: Artisan
+        text: Made by hand, by people we know. Small producers, honest materials.
+      - title: Small groups
+        text: Everyone heard, everyone known by name.
+  - _block: quote
+    id: voice
+    panel: true
+    label: Why we do this
+    title: A way back to what is *real*
+  - _block: link
+    id: studio-link
+    label: In practice
+    title: Slow living starts with a good meeting room
+    sub: The same table, light and view are available to book today. Bring a team that wants to think clearly, in a quiet room in Graça.
+    buttons:
+      - label: Book the studio
+        href: /meeting-room-lisbon/#book
+      - label: See the meeting room
+        href: /meeting-room-lisbon/
+  - _block: related
+    label: Also at Oru Labs
+    title: Keep exploring
+    items:
+      - kicker: Studio
+        title: Meeting room in Lisbon
+        text: "{price} per hour excl. VAT, open daily."
+        href: /meeting-room-lisbon/
+      - kicker: Tastings
+        title: Cacao and wine tastings
+        text: A concept, to confirm.
+        href: /tastings-lisbon/
+      - kicker: Oru Labs
+        title: The concept
+        text: A room above Lisbon.
+        href: /

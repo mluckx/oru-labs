@@ -1,0 +1,22 @@
+---
+import { Picture } from 'astro:assets';
+import { photo } from '../lib/site';
+interface Props { src: string; alt: string; position?: string; sizes: string; eager?: boolean; widths?: number[] }
+const { src, alt, position, sizes, eager = false, widths = [400, 640, 900, 1280, 1600] } = Astro.props;
+const meta = photo(src);
+const w = widths.filter((x) => x <= meta.width);
+if (!w.includes(meta.width) && w.length === 0) w.push(meta.width);
+---
+<Picture
+  src={meta}
+  alt={alt}
+  formats={['avif', 'webp']}
+  fallbackFormat="jpg"
+  widths={w}
+  sizes={sizes}
+  quality={56}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding={eager ? 'sync' : 'async'}
+  fetchpriority={eager ? 'high' : undefined}
+  style={position ? `object-position:${position}` : undefined}
+/>

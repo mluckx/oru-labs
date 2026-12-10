@@ -1,0 +1,168 @@
+# Studio page: the meeting room. This is the main page for Google.
+navLabel: Studio
+confirmed: true
+order: 1
+venue: true
+seo:
+  title: Meeting Room in Lisbon with a View, Graça | Oru Labs
+  description: "Rent a meeting room in Lisbon with a terrace view, in Graça. {capacities}. {price} per hour excl. VAT, open daily {hours}."
+hero:
+  eyebrow: Studio, meeting room for rent
+  title: Meeting room in Lisbon, *with a view* over Graça
+  lead: A bright meeting room and workshop space for rent in Graça, near Miradouro da Senhora do Monte. For meetings, brainstorms, afterworks, small workshops and team offsites. WiFi, screen-share TV, kitchen and lift. {price} per hour excl. VAT, open daily {hours}.
+  buttons:
+    - label: Book the studio
+      href: "#book"
+    - label: See capacities
+      href: "#setups"
+  image: /src/media/oru-table.webp
+  imageAlt: Oval wooden table in front of open glass doors
+  imagePosition: 50% 62%
+  caption: Open daily, {hours}. {price} per hour excl. VAT.
+sections:
+  - _block: intro
+    id: room
+    strong: Oru Labs is a bright meeting room in Graça, Lisbon, with a long table, natural light and a terrace.
+    text: Set it up as a boardroom, a standing session, a theatre row or a workshop space. Quiet, simple and made for meetings, brainstorms, afterworks, small workshops and team offsites, with one of the best views in Lisbon.
+  - _block: setups
+    id: setups
+    label: Capacities
+    title: Four set-ups for your meeting room
+    items:
+      - name: Boardroom
+        detail: 4 to 6 people, seated
+        color: slate
+        image: /src/media/oru-table-detail.webp
+        imageAlt: Wooden table set for a boardroom meeting
+      - name: Standing
+        detail: 14 people, open floor
+        color: green
+        image: /src/media/oru-flowers.webp
+        imageAlt: The room with space to stand and talk
+      - name: Theatre
+        detail: 10 people, rows
+        color: brick
+        image: /src/media/oru-room.webp
+        imageAlt: The room set in rows facing the view
+        imagePosition: 50% 60%
+      - name: Workshop
+        detail: 8 people, one table
+        color: ochre
+        image: /src/media/oru-table.webp
+        imageAlt: Oval table ready for a workshop
+        imagePosition: 50% 62%
+  - _block: marquee
+    words: [Meetings, Afterworks, Brainstorms, Small workshops]
+  - _block: uses
+    id: uses
+    label: What it is for
+    title: What the meeting room is for
+    linkLabel: Book the studio
+    image: /src/media/oru-terrace-tall.webp
+    imageAlt: Terrace and room seen from outside
+    imagePosition: 50% 60%
+    tiles:
+      - title: Meetings
+        kicker: Daytime
+        text: A calm table for clients, partners and teams.
+        color: slate
+      - title: Afterworks
+        kicker: Evening
+        text: Close the day on the terrace as the light softens.
+        color: green
+      - title: Brainstorms and offsites
+        kicker: Any hour
+        text: Room to think out loud, with a screen to share.
+        color: brick
+      - title: Small workshops
+        kicker: Up to 8 people
+        text: One table, a kitchen close by, and time to work.
+        color: ochre
+  - _block: view
+    id: view
+    label: The view
+    title: A meeting room with one of the best views in *Lisbon*
+    sub: Hills, rooftops, the castle and the river. Step out onto the terrace between sessions.
+    image: /src/media/oru-view-castle.webp
+    imageAlt: Terrace looking over Graça towards the castle and the river
+    imagePosition: 40% 45%
+  - _block: price
+    id: price
+    panel: true
+    label: Price
+    title: Meeting room price in Lisbon
+    tags:
+      - text: Excl. VAT
+        color: slate
+      - text: Open daily
+        color: green
+      - text: "{hours}"
+        color: ochre
+    rows:
+      - name: WiFi
+        value: Included
+      - name: Screen-share TV
+        value: Included
+      - name: Kitchen
+        value: Close by
+      - name: Lift
+        value: "Yes"
+      - name: Terrace with view
+        value: "Yes"
+  - _block: cards
+    id: extras
+    label: Optional extras
+    title: Add a tasting to your session
+    items:
+      - title: Cacao welcome and wine and chocolate afterwork
+        text: Ideas for groups who want to start slowly or end the day on the terrace. Not confirmed yet, and no price set.
+        concept: true
+        href: /tastings-lisbon/
+        linkLabel: See tastings
+      - title: Why a slower room works
+        text: Phones down, real presence, and a table where everyone is heard. The thinking behind Oru Labs.
+        href: /slow-living-lisbon/
+        linkLabel: Read about slow living
+  - _block: faq
+    id: faq
+    panel: true
+    label: Questions
+    title: Renting the meeting room, *answered*
+    items:
+      - question: How much does it cost to rent the meeting room?
+        answer: "{price} per hour, excluding VAT."
+      - question: How many people fit?
+        answer: Boardroom for 4 to 6 people, workshop for 8, theatre for 10 and up to 14 standing.
+      - question: What is included?
+        answer: WiFi, a screen-share TV, a kitchen close by, a lift and a terrace with one of the best views in Lisbon.
+      - question: When is the meeting room open?
+        answer: Every day from {hours}.
+      - question: Where is the meeting room?
+        answer: In Graça, Lisbon, near Miradouro da Senhora do Monte. We share the exact details when you book.
+      - question: Can I hold a party?
+        answer: No. Parties and loud noise are not allowed. Quiet afterwork drinks on the terrace are welcome.
+  - _block: rule
+    label: Room rule
+    text: No parties and no loud noise.
+    accent: A quiet room, made for good work.
+  - _block: cta
+    id: book
+    title: Let's talk *time.*
+    text: Booking flow placeholder. Pick a day and a time, and we confirm and share the details.
+    buttonLabel: Book the studio
+  - _block: related
+    label: Also at Oru Labs
+    title: Keep exploring
+    items:
+      - kicker: Slow living
+        title: Offline, roots, artisan
+        text: Our why, in short.
+        href: /slow-living-lisbon/
+      - kicker: Tastings
+        title: Cacao and wine tastings
+        text: A concept, to confirm.
+        href: /tastings-lisbon/
+      - kicker: Oru Labs
+        title: The concept
+        text: A room above Lisbon.
+        href: /

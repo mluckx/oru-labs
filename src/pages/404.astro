@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { getSettings, u } from '../lib/site';
+const st = await getSettings();
+---
+<Base title="Page not found | Oru Labs" description="This page does not exist. Find the meeting room in Lisbon and the rest of Oru Labs here." path="/404/" noindex jsonld={null}>
+  <section class="hero" id="top" style="min-height:70vh">
+    <div class="hero-t">
+      <p class="eyebrow">Error 404</p>
+      <h1>This page is <span class="amp">not here.</span></h1>
+      <p class="lead">The link may be old. Try the meeting room or start again at Oru Labs.</p>
+      <div class="cta-row"><a class="btn" href={u("/meeting-room-lisbon/")}>See the meeting room</a><a class="lnk" href={u("/")}>Back to Oru Labs</a></div>
+    </div>
+    <div class="hero-i" aria-hidden="true"></div>
+  </section>
+  <section class="sec rel">
+    <div class="sh"><span class="k">Also at Oru Labs</span><h2>Keep exploring</h2></div>
+    <div class="rels">{st.nav.slice(0, 3).map((n) => <a class="rel-c" href={u(n.href)}><span class="k">{n.label}</span><b>{n.label}</b></a>)}</div>
+  </section>
+</Base>

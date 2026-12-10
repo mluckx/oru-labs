@@ -1,0 +1,23 @@
+---
+import { getSettings, fill, u } from '../lib/site';
+const st = await getSettings();
+---
+<footer>
+  <div class="cols">
+    <div>
+      <img src={u("/logo/oru-labs-swap-cream.svg")} alt="Oru Labs" width="169" height="36" loading="lazy">
+      <p style="margin-top:12px;max-width:26ch">{st.tagline}</p>
+    </div>
+    <nav aria-label="Footer"><b>Explore</b>
+      <ul class="fl">
+        <li><a href={u("/")}>{st.siteName}</a></li>
+        {st.nav.map((n) => <li><a href={u(n.href)}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div><b>Location</b>{st.location}<br><br><b>Hours</b>{st.hours.label}, {fill('{hours}', st)}</div>
+    <div><b>Studio rate</b>{fill('{price}', st)} per {st.price.unit}<br>{st.price.vatNote}<br><br><a class="lnk" href={u(st.booking.url)}>{st.booking.buttonLabel}</a></div>
+  </div>
+  <div class="gw" aria-hidden="true"><img src={u("/logo/oru-labs-wordmark-swap-tonal.svg")} alt="" width="1773" height="375" loading="lazy"></div>
+  <div class="mstripe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  {st.footerNote && <p class="fine foot">{st.footerNote}</p>}
+</footer>

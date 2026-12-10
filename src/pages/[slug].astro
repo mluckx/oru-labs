@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import PageView from '../components/PageView.astro';
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.filter((p) => p.id !== 'index').map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<PageView entry={entry} />

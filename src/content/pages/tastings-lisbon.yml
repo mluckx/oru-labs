@@ -1,0 +1,92 @@
+# Concept page. Set confirmed to true only when the offer is real.
+# While confirmed is false: Google is told not to list the page, and it stays out of the sitemap.
+navLabel: Tastings
+confirmed: false
+order: 2
+seo:
+  title: Cacao and Wine Tastings in Lisbon, Graça | Oru Labs
+  description: "Concept in progress: a cacao welcome and a wine and chocolate afterwork on a terrace with a view in Graça, Lisbon. Small groups, quiet. To be confirmed."
+hero:
+  eyebrow: Tastings, concept
+  title: Cacao, chocolate and wine *tastings* in Lisbon
+  lead: A cacao welcome and a wine and chocolate afterwork, on a terrace with a view in Graça. Small, slow and quiet. This is a concept, and nothing is confirmed yet.
+  buttons:
+    - label: Ask about tastings
+      href: "#book"
+    - label: See the ideas
+      href: "#offers"
+  image: /src/media/oru-terrace.webp
+  imageAlt: The terrace in the afternoon light
+  imagePosition: 50% 60%
+  caption: Graça, near Miradouro da Senhora do Monte
+sections:
+  - _block: intro
+    id: concept
+    strong: "Tastings at Oru Labs are a concept we are shaping: small, slow and quiet."
+    text: A cacao welcome to start a session, or Portuguese wine with Ecuadorian chocolate on the terrace at sunset. Nothing here is confirmed yet, and no prices are set.
+  - _block: cards
+    id: offers
+    label: Two ideas
+    title: Cacao and wine tastings in Lisbon
+    items:
+      - title: Cacao by Oru, a welcome
+        # TO CONFIRM: is "the reason for our name" true for Oru?
+        text: Fine Ecuadorian cacao, the reason for our name. Start a session with a warm cup, or take a bar away after. For small groups, by request.
+        concept: true
+      - title: Wine and chocolate afterwork
+        text: Portuguese wine meets Ecuadorian chocolate, poured and broken at sunset on the terrace. Bottles from small producers, chosen from family vineyards.
+        concept: true
+  - _block: two
+    id: origins
+    panel: true
+    label: At the table
+    title: Two origins, *one table*
+    image: /src/media/oru-table-detail.webp
+    imageAlt: Wooden table set for a tasting
+    imageSide: left
+    items:
+      - title: Ecuador
+        text: Cacao by Oru. Fine Ecuadorian cacao, the heart of the idea and the reason for our name.
+      - title: Portugal
+        text: Wines from small producers. Bottles from the country that welcomed us, poured with the story behind them.
+  - _block: list
+    id: how
+    label: How it could work
+    title: Quiet, small and by request
+    rows:
+      - name: Group size
+        value: Small groups, up to 14
+      - name: Where
+        value: The studio and its terrace, Graça
+      - name: Sound
+        value: Quiet. No parties, no loud noise
+      - name: Price
+        value: To be set
+      - name: Availability
+        value: To be confirmed
+    buttons:
+      - label: Book the studio
+        href: /meeting-room-lisbon/#book
+      - label: See the meeting room
+        href: /meeting-room-lisbon/
+  - _block: cta
+    id: book
+    title: Ask about *tastings.*
+    text: Tell us what you have in mind and we reply personally.
+    buttonLabel: Book the studio
+  - _block: related
+    label: Also at Oru Labs
+    title: Keep exploring
+    items:
+      - kicker: Studio
+        title: Meeting room in Lisbon
+        text: "{price} per hour excl. VAT, open daily."
+        href: /meeting-room-lisbon/
+      - kicker: Slow living
+        title: Offline, roots, artisan
+        text: Our why, in short.
+        href: /slow-living-lisbon/
+      - kicker: Gatherings
+        title: Small gatherings for six
+        text: A concept, to confirm.
+        href: /small-gatherings-lisbon/

@@ -1,0 +1,62 @@
+# Concept page. Set confirmed to true only when the offer is real.
+navLabel: Hands-on
+confirmed: false
+order: 5
+seo:
+  title: Hands-on Cooking Workshops in Lisbon, Graça | Oru Labs
+  description: "Concept in progress: hands-on cooking workshops with a view in Graça, Lisbon, starting with ceviche. Small groups, to be confirmed."
+hero:
+  eyebrow: Hands-on, concept
+  title: Hands-on cooking workshops in Lisbon, *with a view*
+  lead: Learn a Latin American classic with your hands, then share it over the rooftops. A concept we are shaping in Graça, for small groups. Nothing is confirmed yet.
+  buttons:
+    - label: Ask about workshops
+      href: /meeting-room-lisbon/#book
+    - label: See the idea
+      href: "#example"
+  image: /src/media/oru-view-window.webp
+  imageAlt: Open glass door framing the city and the castle
+  imagePosition: 60% 50%
+  caption: Graça, near Miradouro da Senhora do Monte
+sections:
+  - _block: intro
+    id: concept
+    strong: Learn a Latin American classic with your hands.
+    text: Hands-on workshops are a concept we are shaping, starting with ceviche and a view over the rooftops. Nothing is confirmed yet, and no prices are set.
+  - _block: cards
+    id: example
+    label: First idea
+    title: Hands-on cooking workshops in Lisbon
+    items:
+      - title: Ceviche with a View
+        text: Learn a Latin American classic with your hands, then share it over the rooftops. A small group, one table, a quiet afternoon or evening.
+        concept: true
+      - title: More to come
+        text: Recipes and rituals carried across borders, made by hand with people we know. Tell us what you would like to learn.
+  - _block: link
+    id: studio-link
+    panel: true
+    label: Running your own workshop?
+    title: Workshop space for rent in Lisbon
+    sub: If you want to lead your own session, the studio is a workshop space for up to 8 people, with a kitchen close by. {price} per hour excl. VAT.
+    buttons:
+      - label: Book the studio
+        href: /meeting-room-lisbon/#book
+      - label: See the workshop space
+        href: /meeting-room-lisbon/
+  - _block: related
+    label: Also at Oru Labs
+    title: Keep exploring
+    items:
+      - kicker: Studio
+        title: Meeting room in Lisbon
+        text: "{price} per hour excl. VAT, open daily."
+        href: /meeting-room-lisbon/
+      - kicker: Slow living
+        title: Offline, roots, artisan
+        text: Our why, in short.
+        href: /slow-living-lisbon/
+      - kicker: Tastings
+        title: Cacao and wine tastings
+        text: A concept, to confirm.
+        href: /tastings-lisbon/
