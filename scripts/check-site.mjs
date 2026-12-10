@@ -49,7 +49,7 @@ for (const [route, { f, s }] of Object.entries(pagesHtml)) {
     if (!/\swidth="\d+"/.test(m[0]) || !/\sheight="\d+"/.test(m[0])) err(f, `img without width/height: ${m[0].slice(0, 80)}`);
   }
   // links and assets
-  const refs = [...s.matchAll(/\s(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
+  const refs = [...s.matchAll(/\s(?:href|src|data-src|data-src-m)="([^"]+)"/g)].map((m) => m[1]);
   for (const m of s.matchAll(/\ssrcset="([^"]+)"/g)) for (const part of m[1].split(',')) refs.push(part.trim().split(/\s+/)[0]);
   for (const r of refs) {
     if (/^(https?:|mailto:|tel:|data:)/.test(r)) continue;

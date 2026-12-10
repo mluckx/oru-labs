@@ -4,6 +4,7 @@ import { z } from 'astro/zod';
 
 const color = z.enum(['slate', 'green', 'brick', 'ochre']);
 const img = z.string().regex(/^\/src\/media\//, 'Photos must live in src/media (pick them in the editor)');
+const vid = z.string().regex(/^\/video\/.+\.(mp4|webm)$/, 'Videos must live in public/video (pick them in the editor)');
 const button = z.object({ label: z.string(), href: z.string() });
 const buttons = z.array(button).default([]);
 const base = { id: z.string().optional(), panel: z.boolean().default(false) };
@@ -66,6 +67,10 @@ const pages = defineCollection({
     hero: z.object({
       eyebrow: z.string().optional(), title: z.string(), lead: z.string().optional(),
       buttons, image: img, imageAlt: z.string(), imagePosition: z.string().optional(), caption: z.string().optional(),
+      video: z.object({
+        intro: vid, loop: vid.optional(), introMobile: vid.optional(), loopMobile: vid.optional(),
+        poster: img.optional(), posterAlt: z.string().optional(), position: z.string().optional(),
+      }).optional(),
     }),
     sections: z.array(block).default([]),
   }),

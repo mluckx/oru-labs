@@ -18,6 +18,14 @@ hero:
   imageAlt: Wooden table by open glass doors with a view over Lisbon
   imagePosition: 50% 55%
   caption: "Open daily, {hours}. Studio: {price} per hour excl. VAT."
+  video:
+    intro: /video/graca-intro-1080.mp4
+    loop: /video/graca-loop-1080.mp4
+    introMobile: /video/graca-intro-720.mp4
+    loopMobile: /video/graca-loop-720.mp4
+    poster: /src/media/graca-hero-poster.jpg
+    posterAlt: Open glass doors to the terrace, with the view over Graça and the castle
+    position: 18% 50%
 sections:
   - _block: categories
     id: categories

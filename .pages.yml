@@ -1,11 +1,20 @@
 # Pages CMS config: https://pagescms.org/docs
 # The editor for Oru Labs. Every save is a commit in the GitHub repo, and the site rebuilds.
 media:
-  input: src/media
-  output: /src/media
-  categories: [image]
-  rename: safe
-  maxsize: 8MB
+  - name: photos
+    label: Photos
+    input: src/media
+    output: /src/media
+    categories: [image]
+    rename: safe
+    maxsize: 8MB
+  - name: videos
+    label: Videos
+    input: public/video
+    output: /video
+    extensions: [mp4, webm]
+    rename: safe
+    maxsize: 6MB
 
 settings:
   content:
@@ -32,7 +41,7 @@ components:
   photo:
     label: Photo
     type: image
-    options: { extensions: [jpg, jpeg, png, webp, avif] }
+    options: { media: photos, extensions: [jpg, jpeg, png, webp, avif] }
   photoAlt:
     label: Photo description (for Google and blind visitors)
     type: string
@@ -108,6 +117,18 @@ content:
           - { name: imageAlt, component: photoAlt, required: true }
           - { name: imagePosition, component: photoPosition }
           - { name: caption, label: Text under the photo, type: string }
+          - name: video
+            label: Hero video (optional, replaces the photo)
+            type: object
+            description: "Muted, no sound. Plays the intro once, then the loop. Keep files small: about 2.5 MB (computer) and 1.2 MB (phone). If empty, the hero photo shows."
+            fields:
+              - { name: intro, label: Intro video (computer), type: file, required: true, options: { media: videos } }
+              - { name: loop, label: Loop video (computer), type: file, options: { media: videos }, description: Plays again and again after the intro. }
+              - { name: introMobile, label: Intro video (phone), type: file, options: { media: videos } }
+              - { name: loopMobile, label: Loop video (phone), type: file, options: { media: videos } }
+              - { name: poster, component: photo, label: Video poster (first frame), description: Shows before the video starts, and for people who turn off motion. If empty, the hero photo is used. }
+              - { name: posterAlt, component: photoAlt, label: Poster description }
+              - { name: position, component: photoPosition, label: Video focus point }
       - name: sections
         label: Sections (drag to change the order)
         type: block

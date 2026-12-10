@@ -3,6 +3,12 @@ import Photo from './Photo.astro';
 import { getSettings, fill, accent, u } from '../lib/site';
 const { hero, crumb, concept } = Astro.props as { hero: any; crumb?: string; concept: boolean };
 const st = await getSettings();
+const v = hero.video;
+// With a video: the poster (or the hero photo as fallback) is the first paint and the LCP image.
+const posterSrc = v?.poster ?? hero.image;
+const posterAlt = v?.poster ? (v.posterAlt ?? hero.imageAlt) : hero.imageAlt;
+const pos = v ? (v.position ?? hero.imagePosition) : hero.imagePosition;
+const vstyle = pos ? `object-position:${pos}` : undefined;
 ---
 <section class="hero" id="top">
   <div class="hero-t">
@@ -18,7 +24,33 @@ const st = await getSettings();
     )}
   </div>
   <figure class="hero-i">
-    <div class="ph"><Photo src={hero.image} alt={hero.imageAlt} position={hero.imagePosition} sizes="(max-width: 900px) 100vw, 50vw" eager /></div>
+    <div class={v ? 'ph hero-media' : 'ph'}>
+      {/* A 16:9 poster is cropped to a tall box on desktop, so it is sized by height (no upscaling, stays the LCP). */}
+      <Photo src={posterSrc} alt={posterAlt} position={pos} sizes={v ? '(max-width: 900px) 100vw, 150vh' : '(max-width: 900px) 100vw, 50vw'} eager />
+      {v && (
+        <>
+          <video class="hv hv-intro" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" style={vstyle}
+            data-src={u(v.intro)} data-src-m={u(v.introMobile ?? v.intro)}></video>
+          {v.loop && <video class="hv hv-loop" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" style={vstyle}
+            data-src={u(v.loop)} data-src-m={u(v.loopMobile ?? v.loop)}></video>}
+          <noscript><video class="hv on" autoplay muted loop playsinline aria-hidden="true" style={vstyle}>
+            {v.introMobile && <source media="(max-width: 900px)" src={u(v.introMobile)} type="video/mp4" />}
+            <source src={u(v.intro)} type="video/mp4" />
+          </video></noscript>
+          <script is:inline>
+            // Hero video: intro plays once after page load, then the calm view loops. Poster only with reduced motion.
+            (function(){var b=document.currentScript.parentNode,i=b.querySelector('.hv-intro'),l=b.querySelector('.hv-loop');
+            if(!i||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+            var m=matchMedia('(max-width: 900px)').matches,pick=function(e){return m?e.dataset.srcM:e.dataset.src};
+            function go(){i.src=pick(i);var p=i.play();if(p&&p.catch)p.catch(function(){});
+              i.addEventListener('playing',function(){i.classList.add('on');if(l){l.preload='auto';l.src=pick(l);}},{once:true});
+              i.addEventListener('ended',function(){if(!l){i.loop=true;i.play();return;}
+                l.addEventListener('playing',function(){l.classList.add('on');},{once:true});var q=l.play();if(q&&q.catch)q.catch(function(){});},{once:true});}
+            if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});})();
+          </script>
+        </>
+      )}
+    </div>
     {hero.caption && <figcaption>{fill(hero.caption, st)}</figcaption>}
   </figure>
 </section>
