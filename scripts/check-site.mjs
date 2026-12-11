@@ -14,7 +14,7 @@ const unbase = (p) => (BASE && p.startsWith(BASE + '/') ? p.slice(BASE.length) :
 const DIST = 'dist';
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const files = walk(DIST);
-const html = files.filter((f) => f.endsWith('.html'));
+const html = files.filter((f) => f.endsWith('.html') && !/(?:^|\/)google[0-9a-f]+\.html$/.test(f));
 const errors = []; const warn = [];
 const err = (f, m) => errors.push(`${f}: ${m}`);
 
