@@ -19,7 +19,7 @@ concurrency:
 
 env:
   PREVIEW: "true"
-  SITE_URL: https://mluckx.github.io/oru-labs
+  SITE_URL: https://oru-labs.com
 
 jobs:
   build:

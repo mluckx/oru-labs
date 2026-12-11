@@ -132,8 +132,8 @@ The site then lists the page for Google, adds it to the sitemap, and removes the
 - Content: `src/content/pages/*.yml` (one file per page) and `src/content/site/settings.yml`. Schema: `src/content.config.ts`.
 - Editor config: `.pages.yml`. Media: `src/media` (saved in content as `/src/media/<file>`).
 - Build: `npm run build` (output `dist/`). Check: `npm run check:links` (links, anchors, one H1, canonical, JSON-LD, copy rules, image metadata).
-- Deploy: `.github/workflows/deploy-pages.yml` runs on every push to `main` (every editor Save): build with `PREVIEW=true` and `SITE_URL=https://mluckx.github.io/oru-labs`, then the checks, then GitHub Pages. A failed check stops the deploy. CI uses the safe word list `scripts/copy-rules.ci.json`; the full list stays local and uncommitted.
-- Site URL: `siteUrl` in `settings.yml` (or env `SITE_URL`). A sub-path sets the base, e.g. `https://mluckx.github.io/oru-labs` gives `/oru-labs`. Preview switch: `preview` in `settings.yml` (or env `PREVIEW=true|false`).
+- Deploy: `.github/workflows/deploy-pages.yml` runs on every push to `main` (every editor Save): build with `PREVIEW=true` and `SITE_URL=https://oru-labs.com`, then the checks, then GitHub Pages. A failed check stops the deploy. CI uses the safe word list `scripts/copy-rules.ci.json`; the full list stays local and uncommitted.
+- Site URL: `siteUrl` in `settings.yml` (or env `SITE_URL`). Now `https://oru-labs.com`, so the base is `/`. A sub-path would set the base (e.g. `https://example.github.io/repo` gives `/repo`). Custom domain: `public/CNAME` holds `oru-labs.com`. Preview switch: `preview` in `settings.yml` (or env `PREVIEW=true|false`).
 - Links in content are written from the site root (`/meeting-room-lisbon/`). The `u()` helper adds the base path.
 - Sitemap, `robots.txt` and `llms.txt` are generated from the content. Pages with `confirmed: false` get `noindex,follow` and are left out of the sitemap.
 - Motion: CSS only (scroll-driven), off with "reduce motion", transform and opacity only.
@@ -142,17 +142,15 @@ The site then lists the page for Google, adds it to the sitemap, and removes the
 
 ## 9. Preview and launch
 
-**Now: a hidden preview** at https://mluckx.github.io/oru-labs/
+**Now: a hidden preview** at https://oru-labs.com/
 
 - In **Settings**, `Preview mode` is **on**. Every page tells Google: do not list, do not follow. `robots.txt` blocks all robots.
 - The repo is `mluckx/oru-labs` on GitHub.
 
 **Launch later (needs Michaël's OK):**
 
-1. Point the domain to the host.
-2. In **Settings**, change **Website address** to the real domain, for example `https://oru-labs.com`.
-3. In **Settings**, switch **Preview mode** off.
-4. Set the real booking link.
+1. In **Settings**, switch **Preview mode** off.
+2. Set the real booking link.
 
 **Saves go live by themselves.**
 
@@ -170,6 +168,5 @@ The site then lists the page for Google, adds it to the sitemap, and removes the
 
 Before launch, decide:
 
-- The real domain.
 - The real booking link.
 - Valéria's quote, and the cacao and wine offers.

@@ -7,7 +7,7 @@ import { parse } from 'yaml';
 
 const settings = parse(readFileSync('src/content/site/settings.yml', 'utf8'));
 const siteUrl = String(process.env.SITE_URL || settings.siteUrl).replace(/\/$/, '');
-const BASE = new URL(siteUrl).pathname.replace(/\/$/, ''); // "" or "/oru-labs"
+const BASE = new URL(siteUrl).pathname.replace(/\/$/, ''); // "" for oru-labs.com, or a sub-path
 const PREVIEW = process.env.PREVIEW !== undefined ? process.env.PREVIEW === 'true' : settings.preview === true;
 const unbase = (p) => (BASE && p.startsWith(BASE + '/') ? p.slice(BASE.length) : p);
 

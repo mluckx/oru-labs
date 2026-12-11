@@ -413,7 +413,7 @@ content:
     path: src/content/site/settings.yml
     format: yaml
     fields:
-      - { name: siteUrl, label: Website address, type: string, required: true, description: "Now the preview: `https://mluckx.github.io/oru-labs`. Later the real domain." }
+      - { name: siteUrl, label: Website address, type: string, required: true, description: "The real domain: `https://oru-labs.com`. Do not change." }
       - { name: preview, label: Preview mode (hidden from Google), type: boolean, description: "**On** = no page is listed in Google. Switch **off** only at launch." }
       - { name: siteName, label: Brand name, type: string, required: true }
       - { name: tagline, label: Footer tagline, type: string }

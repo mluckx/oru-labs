@@ -46,10 +46,10 @@ declare const __ORU_PREVIEW__: boolean;
 declare const __ORU_SITE_URL__: string;
 /** Preview mode: noindex,nofollow everywhere and robots.txt disallows all. Set in settings.yml (preview) or env PREVIEW. */
 export const isPreview: boolean = __ORU_PREVIEW__;
-/** Full site URL incl. any sub-path, e.g. https://mluckx.github.io/oru-labs (settings.yml siteUrl or env SITE_URL). */
+/** Full site URL incl. any sub-path, e.g. https://oru-labs.com (settings.yml siteUrl or env SITE_URL). */
 export const siteUrl: string = __ORU_SITE_URL__;
 
-const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/'); // e.g. "/oru-labs/" or "/"
+const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/'); // "/" for oru-labs.com
 /** Add the base path to a site link like "/meeting-room-lisbon/". Leaves #anchors, mailto: and full URLs alone. */
 export function u(href: string | undefined): string {
   if (!href) return '';

@@ -5,8 +5,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { parse } from 'yaml';
 
 // The site URL lives in ONE place: src/content/site/settings.yml (siteUrl), or env SITE_URL.
-// It may include a sub-path: https://mluckx.github.io/oru-labs gives base "/oru-labs".
-// For the real domain later, set siteUrl to e.g. https://oru-labs.com (base becomes "/").
+// It may include a sub-path: https://example.github.io/repo gives base "/repo".
+// Now https://oru-labs.com, so base is "/".
 const settings = parse(readFileSync('./src/content/site/settings.yml', 'utf8'));
 const siteUrl = String(process.env.SITE_URL || settings.siteUrl).replace(/\/$/, '');
 const { origin, pathname } = new URL(siteUrl);

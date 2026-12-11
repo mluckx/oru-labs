@@ -4,8 +4,8 @@
 #   {hours} -> the opening hours, like "9:00 to 22:00"
 #   {capacities} -> "Boardroom 4 to 6, standing 14, theatre 10, workshop 8"
 
-# Website address. NOW: GitHub Pages preview. LATER: the real domain, e.g. https://oru-labs.com
-siteUrl: https://mluckx.github.io/oru-labs
+# Website address: the real domain (GitHub Pages, custom domain).
+siteUrl: https://oru-labs.com
 # Preview mode ON = hidden from Google (noindex,nofollow, robots.txt blocks all). Set to false at launch.
 preview: true
 siteName: Oru Labs
