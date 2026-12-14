@@ -17,7 +17,6 @@ const st = await getSettings();
     <div><b>Location</b>{st.location}<br><br><b>Hours</b>{st.hours.label}, {fill('{hours}', st)}</div>
     <div><b>Studio rate</b>{fill('{price}', st)} per {st.price.unit}<br>{st.price.vatNote}<br><br><a class="lnk" href={u(st.booking.url)}>{st.booking.buttonLabel}</a></div>
   </div>
-  <div class="gw" aria-hidden="true"><img src={u("/logo/oru-labs-wordmark-swap-tonal.svg")} alt="" width="1773" height="375" loading="lazy"></div>
   <div class="mstripe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   {st.footerNote && <p class="fine foot">{st.footerNote}</p>}
 </footer>

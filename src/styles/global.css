@@ -95,7 +95,7 @@ footer{padding:clamp(50px,7vw,100px) var(--pad) 0;overflow:hidden}
 footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1.2fr 1fr;gap:var(--pad);font-size:14px;color:var(--mute)}
 footer .cols b{display:block;color:var(--ink);font-weight:500}footer .cols img{height:36px;width:auto}
 footer .fl li{padding:1px 0}footer .fl a:hover{color:var(--terra-btn)}
-footer .gw{margin:clamp(40px,6vw,90px) 0 0}footer .gw img{width:100%;height:auto}
+footer .mstripe{margin-top:clamp(40px,6vw,90px)}
 .mstripe{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;height:6px;margin:0 calc(var(--pad)*-1)}.mstripe i{display:block}
 .mstripe i:nth-child(1){background:var(--m-slate)}.mstripe i:nth-child(2){background:var(--m-green)}.mstripe i:nth-child(3){background:var(--m-brick)}.mstripe i:nth-child(4){background:var(--m-ochre)}
 .fine.foot{margin:0 calc(var(--pad)*-1);padding:14px var(--pad)}
@@ -118,7 +118,8 @@ h1,h2,h3{font-family:var(--sans);font-weight:500;letter-spacing:-.04em}
 .top{position:relative;z-index:5;display:flex;align-items:center;gap:clamp(14px,2vw,30px);padding:14px var(--pad);border-bottom:1px solid var(--line);background:var(--bg)}
 .nav{font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}.top .adr{display:none}
 .btn{padding:14px 26px;border-radius:6px}.btn.book{padding:11px 20px;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
-.hero{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 62px);max-height:920px;border-bottom:1px solid var(--line)}
+/* No max-height: the hero grows with its content, so it never spills over the next section. */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(calc(100vh - 62px),920px);border-bottom:1px solid var(--line)}
 .hero-t{border-right:1px solid var(--line);padding:var(--pad);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(30px,5vh,60px)}
 .hero .crumbs{margin-top:0;margin-bottom:auto;padding-top:6px}.hero .eyebrow{margin-top:40px}
 .hero h1{font-size:clamp(44px,6.4vw,108px);line-height:.95;letter-spacing:-.055em;max-width:9em}
