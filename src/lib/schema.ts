@@ -38,6 +38,7 @@ export function buildJsonLd(entry: any, st: Settings) {
       description: plain(d.seo.description, st),
       image: absolute('/og/oru-labs-og.jpg', st),
       parentOrganization: { '@id': orgId },
+      ...(st.booking.email ? { email: st.booking.email } : {}),
       address: { '@type': 'PostalAddress', addressLocality: 'Graça, Lisbon', addressRegion: 'Lisboa', addressCountry: 'PT' },
       areaServed: { '@type': 'City', name: 'Lisbon' },
       priceRange: `${st.price.symbol}${st.price.amount} per ${st.price.unit} ${st.price.vatNote}`,

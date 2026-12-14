@@ -456,7 +456,10 @@ content:
         label: Booking
         type: object
         fields:
-          - { name: url, label: Booking link, type: string, required: true, description: "Placeholder now. Later: a booking page or a `mailto:` link." }
+          - { name: url, label: Booking link (header and footer buttons), type: string, required: true, description: "Where the top and footer buttons go. Now `/meeting-room-lisbon/#book`, the booking section on the Studio page." }
+          - { name: email, label: Booking email, type: string, description: "The button in the booking section opens an email to this address. It is also shown as text there. Empty = the button uses the Booking link." }
+          - { name: emailSubject, label: Email subject, type: string }
+          - { name: emailBody, label: Email text (prefilled), type: text, description: The guest fills in the lines. }
           - { name: buttonLabel, label: Booking button text, type: string }
           - { name: placeholderNote, label: Small note under the button, type: string, description: Empty it when booking really works. }
       - name: nav

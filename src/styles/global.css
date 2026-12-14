@@ -86,7 +86,7 @@ a.card:hover{border-color:var(--ink)}
 .rule p{font-weight:500;font-size:clamp(28px,4vw,60px);line-height:1.08;letter-spacing:-.04em}.rule p span{color:#6B655D}.rule .k{font-size:14px;font-weight:500}
 .cta{background:var(--terra-block);color:#fff;padding:clamp(60px,8vw,130px) var(--pad);display:grid;grid-template-columns:1.5fr 1fr;gap:var(--pad);align-items:end}
 .cta h2{font-size:clamp(46px,7.6vw,128px);letter-spacing:-.04em;line-height:.95}.cta h2 span{font-family:var(--serif);font-style:italic;font-weight:600}
-.cta .b{display:grid;gap:18px;justify-items:start}.cta .b p{max-width:30ch}.cta .fine{color:#fff}
+.cta .b{display:grid;gap:18px;justify-items:start}.cta .b p{max-width:30ch}.cta .fine{color:#fff}.cta .mail a{border-bottom:1px solid currentColor;word-break:break-all}
 .field{display:flex;gap:10px;margin-top:20px;max-width:720px;flex-wrap:wrap}.field .in{flex:1;min-width:200px;background:#ECE8E0;border-radius:var(--rad);padding:14px 16px;color:var(--mute);font-size:14px}.field .btn{padding:14px 24px;border-radius:var(--rad)}
 .rels{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--pad);margin-top:10px}
 .rel-c{border-top:2px solid var(--ink);padding:16px 0 10px;display:flex;flex-direction:column;gap:4px}.rel-c .k{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;font-weight:500;color:var(--mute)}

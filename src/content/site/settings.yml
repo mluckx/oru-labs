@@ -53,9 +53,24 @@ amenities:
   - Terrace with view
 
 booking:
-  # PLACEHOLDER. Put the real booking link or a mailto: link here later.
+  # Where the header, hero and footer "Book the studio" buttons go: the booking section on the Studio page.
   url: /meeting-room-lisbon/#book
   buttonLabel: Book the studio
+  # The button in the booking section opens an email to this address, with the subject and text below.
+  email: valeriae.ocana@gmail.com
+  emailSubject: Booking request, Oru Labs
+  emailBody: |
+    Hello Valéria,
+
+    I would like to book the Oru Labs studio.
+
+    Name:
+    Company:
+    Date:
+    Start and end time:
+    Number of people:
+    Set-up (boardroom, standing, theatre or workshop):
+    Anything else:
 
 nav:
   - label: Studio

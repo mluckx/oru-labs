@@ -20,6 +20,16 @@ export async function getHiddenPaths(): Promise<Set<string>> {
   return new Set(all.filter((p) => p.id !== 'index' && p.data.published === false).map((p) => pagePath(p.id)));
 }
 
+/** mailto: link for booking requests (address, subject and prefilled text from settings). Empty when no booking email is set. */
+export function bookingMailto(st: Settings): string {
+  const b = st.booking;
+  if (!b.email) return '';
+  const q: string[] = [];
+  if (b.emailSubject) q.push('subject=' + encodeURIComponent(b.emailSubject));
+  if (b.emailBody) q.push('body=' + encodeURIComponent(b.emailBody.trimEnd().split(/\r?\n/).join('\r\n')));
+  return `mailto:${b.email}${q.length ? '?' + q.join('&') : ''}`;
+}
+
 /** URL path for a page entry id. "index" is the homepage. */
 export const pagePath = (id: string) => (id === 'index' ? '/' : `/${id}/`);
 

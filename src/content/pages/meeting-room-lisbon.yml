@@ -135,5 +135,5 @@ sections:
   - _block: cta
     id: book
     title: Let's talk *time.*
-    text: Pick a day and a time, and we confirm and share the details.
+    text: Send us your date, time and group size. Valéria replies to confirm and share the details.
     buttonLabel: Book the studio

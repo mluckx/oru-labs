@@ -84,7 +84,10 @@ for (const [route, { f, s }] of Object.entries(pagesHtml)) {
   // copy rules on visible text
   const text = s.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ');
   const attrs = [...s.matchAll(/(?:content|alt|title|aria-label)="([^"]*)"/g)].map((m) => m[1]).join(' ');
-  for (const b of BANNED) { const hit = (text + ' ' + attrs).match(b); if (hit) err(f, `copy rule: "${hit[0]}"`); }
+  // The booking email in settings.yml is approved to be public; every other address still trips the rules.
+  const approved = settings.booking?.email;
+  const visible = approved ? (text + ' ' + attrs).split(approved).join(' ') : text + ' ' + attrs;
+  for (const b of BANNED) { const hit = visible.match(b); if (hit) err(f, `copy rule: "${hit[0]}"`); }
   // concept pages: pill + noindex
   if (PREVIEW && !s.includes('<meta name="robots" content="noindex,nofollow">')) err(f, 'preview page without noindex,nofollow');
   const noindex = s.includes('content="noindex,follow"');
