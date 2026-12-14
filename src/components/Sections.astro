@@ -60,7 +60,7 @@ const pill = 'Concept, to confirm';
     case 'cta': return (
       <section class="cta" id={b.id}>
         <h2 set:html={a(b.title, 'it')} />
-        <div class="b">{b.text && <p>{f(b.text)}</p>}<a class="btn w" href={mailto || u(st.booking.url)}>{b.buttonLabel ?? st.booking.buttonLabel}</a>{st.booking.email && <span class="fine mail">Or email <a href={`mailto:${st.booking.email}`}>{st.booking.email}</a></span>}{st.booking.placeholderNote && <span class="fine">{st.booking.placeholderNote}</span>}</div>
+        <div class="b">{b.text && <p>{f(b.text)}</p>}<a class="btn w" href={mailto || u(st.booking.url)}>{b.buttonLabel ?? st.booking.buttonLabel}</a>{st.booking.placeholderNote && <span class="fine">{st.booking.placeholderNote}</span>}</div>
       </section>);
     case 'intro': return (
       <section class={cls({ panel: true }, 'intro')} id={b.id}>

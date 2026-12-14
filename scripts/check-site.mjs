@@ -84,10 +84,13 @@ for (const [route, { f, s }] of Object.entries(pagesHtml)) {
   // copy rules on visible text
   const text = s.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ');
   const attrs = [...s.matchAll(/(?:content|alt|title|aria-label)="([^"]*)"/g)].map((m) => m[1]).join(' ');
-  // The booking email in settings.yml is approved to be public; every other address still trips the rules.
-  const approved = settings.booking?.email;
-  const visible = approved ? (text + ' ' + attrs).split(approved).join(' ') : text + ' ' + attrs;
-  for (const b of BANNED) { const hit = visible.match(b); if (hit) err(f, `copy rule: "${hit[0]}"`); }
+  for (const b of BANNED) { const hit = (text + ' ' + attrs).match(b); if (hit) err(f, `copy rule: "${hit[0]}"`); }
+  // Booking email: allowed only inside a mailto: href, never as text, in other attributes or in JSON-LD.
+  const bookingEmail = settings.booking?.email;
+  if (bookingEmail) {
+    const outside = s.replace(/href="mailto:[^"]*"/g, '');
+    if (outside.includes(bookingEmail) || outside.includes(encodeURIComponent(bookingEmail))) err(f, 'booking email shows outside the mailto link');
+  }
   // concept pages: pill + noindex
   if (PREVIEW && !s.includes('<meta name="robots" content="noindex,nofollow">')) err(f, 'preview page without noindex,nofollow');
   const noindex = s.includes('content="noindex,follow"');
@@ -109,6 +112,7 @@ for (const f of PREVIEW ? ['robots.txt', 'llms.txt'] : ['robots.txt', 'llms.txt'
   const p = join(DIST, f); if (!existsSync(p)) { err(f, 'missing'); continue; }
   const s = readFileSync(p, 'utf8');
   for (const b of BANNED) if (b.test(s)) err(f, `copy rule ${b}`);
+  if (settings.booking?.email && s.includes(settings.booking.email)) err(f, 'booking email in text file');
 }
 const sm = PREVIEW ? '' : readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
 for (const [route, { s }] of PREVIEW ? [] : Object.entries(pagesHtml)) {
