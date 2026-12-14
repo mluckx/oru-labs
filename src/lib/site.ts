@@ -14,6 +14,12 @@ export async function getPages() {
   return all.filter((p) => p.id === 'index' || p.data.published !== false).sort((a, b) => a.data.order - b.data.order);
 }
 
+/** Paths of hidden pages (`published: false`), like "/tastings-lisbon/". Links to them are shown without a link. */
+export async function getHiddenPaths(): Promise<Set<string>> {
+  const all = await getCollection('pages');
+  return new Set(all.filter((p) => p.id !== 'index' && p.data.published === false).map((p) => pagePath(p.id)));
+}
+
 /** URL path for a page entry id. "index" is the homepage. */
 export const pagePath = (id: string) => (id === 'index' ? '/' : `/${id}/`);
 

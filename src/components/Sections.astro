@@ -1,9 +1,13 @@
 ---
 import Photo from './Photo.astro';
-import { getSettings, getPages, pagePath, fill, accent, u } from '../lib/site';
+import { getSettings, getPages, getHiddenPaths, pagePath, fill, accent, u } from '../lib/site';
 const { sections } = Astro.props as { sections: any[] };
 const st = await getSettings();
 const pages = await getPages();
+const hiddenPaths = await getHiddenPaths();
+// A tile for a hidden page (published: false) shows "Coming soon" and is not a link.
+const isHidden = (href?: string) => !!href && hiddenPaths.has(href.split('#')[0]);
+const soon = 'Coming soon';
 const isConcept = (href: string) => {
   const p = pages.find((x) => pagePath(x.id) === href.split('#')[0]);
   return p ? !p.data.confirmed : false;
@@ -25,6 +29,11 @@ const pill = 'Concept, to confirm';
               <div class="top-row">{it.badge && <span class="badge">{it.badge}</span>}{isConcept(it.href) && <span class="pill">{pill}</span>}</div>
               <div><h3>{it.title}</h3>{it.text && <p>{f(it.text)}</p>}{it.meta && <p class="meta">{f(it.meta)}</p>}{it.linkLabel && <span class="go">{it.linkLabel}</span>}</div>
             </a>
+          ) : isHidden(it.href) ? (
+            <div class={`cat cat-off ${it.size === 'half' ? 'cat-h' : 'cat-s'} t-${it.color ?? 'slate'}`}>
+              <div><span class="pill">{soon}</span></div>
+              <div><h3>{it.title}</h3>{it.text && <p>{f(it.text)}</p>}</div>
+            </div>
           ) : (
             <a class={`cat ${it.size === 'half' ? 'cat-h' : 'cat-s'} t-${it.color ?? 'slate'}`} href={u(it.href)}>
               <div>{isConcept(it.href) ? <span class="pill">{pill}</span> : it.kicker ? <span class="k">{it.kicker}</span> : it.badge ? <span class="badge">{it.badge}</span> : null}</div>
