@@ -53,6 +53,18 @@ So if the price changes, change it **once** in Settings.
 
 ---
 
+### The footer is the same on every page
+
+There is one footer for the whole site. Every page uses it: Home, Studio, the 404 page, hidden pages when they come back, and new pages made in Pages.
+
+To change it, edit it in one place:
+
+- Links: **Settings**, **Menu** (the footer shows the same links as the top menu).
+- Location, hours, price, tagline and the small footer note: **Settings**.
+- Layout (for the assistant): src/components/Footer.astro, used by src/layouts/Base.astro.
+
+Do not build a separate footer for one page.
+
 ## 4. A page
 
 Every page has the same parts:
