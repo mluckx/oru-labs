@@ -14,10 +14,10 @@ const base = pathname === '/' ? '/' : pathname.replace(/\/$/, '');
 // Preview switch: settings.yml "preview: true", or env PREVIEW=true/false (env wins).
 const preview = process.env.PREVIEW !== undefined ? process.env.PREVIEW === 'true' : settings.preview === true;
 
-// Concept pages with `confirmed: false` stay out of the sitemap (they are also noindex).
+// Concept pages (`confirmed: false`) and hidden pages (`published: false`) stay out of the sitemap (they are also noindex).
 const hidden = readdirSync('./src/content/pages')
   .filter((f) => f.endsWith('.yml'))
-  .filter((f) => parse(readFileSync(`./src/content/pages/${f}`, 'utf8')).confirmed !== true)
+  .filter((f) => { const d = parse(readFileSync(`./src/content/pages/${f}`, 'utf8')); return d.confirmed !== true || d.published === false; })
   .map((f) => `/${f.replace(/\.yml$/, '')}/`);
 
 export default defineConfig({

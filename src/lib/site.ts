@@ -8,9 +8,10 @@ export async function getSettings() {
 }
 export type Settings = Awaited<ReturnType<typeof getSettings>>;
 
+/** Pages that are on the site. Pages with \`published: false\` are hidden: no URL, no links, not in llms.txt. */
 export async function getPages() {
   const all = await getCollection('pages');
-  return all.sort((a, b) => a.data.order - b.data.order);
+  return all.filter((p) => p.id === 'index' || p.data.published !== false).sort((a, b) => a.data.order - b.data.order);
 }
 
 /** URL path for a page entry id. "index" is the homepage. */

@@ -60,6 +60,7 @@ const pages = defineCollection({
   loader: glob({ pattern: '*.yml', base: './src/content/pages' }),
   schema: z.object({
     navLabel: z.string(),
+    published: z.boolean().default(true),
     confirmed: z.boolean().default(false),
     order: z.number().default(99),
     venue: z.boolean().default(false),

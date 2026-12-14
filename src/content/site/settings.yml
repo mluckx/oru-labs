@@ -59,14 +59,15 @@ booking:
 nav:
   - label: Studio
     href: /meeting-room-lisbon/
-  - label: Tastings
-    href: /tastings-lisbon/
-  - label: Slow living
-    href: /slow-living-lisbon/
-  - label: Gatherings
-    href: /small-gatherings-lisbon/
-  - label: Hands-on
-    href: /hands-on-workshops-lisbon/
+# Hidden for now (Dec 2026). Add back when the page is published again:
+#  - label: Tastings
+#    href: /tastings-lisbon/
+#  - label: Slow living
+#    href: /slow-living-lisbon/
+#  - label: Gatherings
+#    href: /small-gatherings-lisbon/
+#  - label: Hands-on
+#    href: /hands-on-workshops-lisbon/
 
 values:
   - title: Offline
@@ -88,6 +89,7 @@ values:
 
 quote:
   # TO CONFIRM with Valéria before going public.
+  # Not shown on the site for now (Home has showQuote: false). Text kept here.
   line: I wanted a way back to what is real.
   text: Cacao has been shared around tables for centuries where I come from, and I want to bring that spirit into this room. Slow sessions, honest conversations, and the kind of connection that stays with you after you leave.
   name: Valéria, host at Oru Labs

@@ -29,7 +29,7 @@ const vstyle = pos ? `object-position:${pos}` : undefined;
       <Photo src={posterSrc} alt={posterAlt} position={pos} sizes={v ? '(max-width: 900px) 100vw, 150vh' : '(max-width: 900px) 100vw, 50vw'} eager />
       {v && (
         <>
-          <video class="hv hv-intro" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" style={vstyle}
+          <video class="hv hv-intro" muted playsinline loop={!v.loop} preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" style={vstyle}
             data-src={u(v.intro)} data-src-m={u(v.introMobile ?? v.intro)}></video>
           {v.loop && <video class="hv hv-loop" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" style={vstyle}
             data-src={u(v.loop)} data-src-m={u(v.loopMobile ?? v.loop)}></video>}
@@ -38,7 +38,7 @@ const vstyle = pos ? `object-position:${pos}` : undefined;
             <source src={u(v.intro)} type="video/mp4" />
           </video></noscript>
           <script is:inline>
-            // Hero video: intro plays once after page load, then the calm view loops. Poster only with reduced motion.
+            // Hero video: starts after page load. One clip repeats on its own (loop). With a separate loop file: intro once, then the loop. Poster only with reduced motion.
             (function(){var b=document.currentScript.parentNode,i=b.querySelector('.hv-intro'),l=b.querySelector('.hv-loop');
             if(!i||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
             var m=matchMedia('(max-width: 900px)').matches,pick=function(e){return m?e.dataset.srcM:e.dataset.src};

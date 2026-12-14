@@ -1,4 +1,6 @@
 # Concept page. Set confirmed to true only when the offer is real.
+# Hidden for now (Dec 2026). Set published to true to bring the page back.
+published: false
 navLabel: Gatherings
 confirmed: false
 order: 4

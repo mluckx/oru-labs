@@ -78,7 +78,7 @@ content:
     filename: { template: "{primary}.yml", field: create }
     operations: { delete: false, rename: false }
     view:
-      fields: [navLabel, confirmed, seo.title]
+      fields: [navLabel, published, confirmed, seo.title]
       primary: navLabel
       sort: [order]
       default: { sort: order, order: asc }
@@ -87,6 +87,11 @@ content:
         label: Page name (menu and breadcrumb)
         type: string
         required: true
+      - name: published
+        label: Show this page on the site
+        type: boolean
+        default: true
+        description: "**Off** = hidden: the page gets no web address (404) and all links to it disappear. The text stays saved. **On** = the page is on the site. To show it in the top menu too, add it under Settings, Menu. The homepage is always on."
       - name: confirmed
         label: Confirmed (page is live for Google)
         type: boolean
@@ -120,11 +125,11 @@ content:
           - name: video
             label: Hero video (optional, replaces the photo)
             type: object
-            description: "Muted, no sound. Plays the intro once, then the loop. Keep files small: about 2.5 MB (computer) and 1.2 MB (phone). If empty, the hero photo shows."
+            description: "Muted, no sound. The main video repeats on its own. Only if a loop video is added: the main video plays once, then the loop repeats. Keep files small: about 2.5 MB (computer) and 1.2 MB (phone). If empty, the hero photo shows."
             fields:
-              - { name: intro, label: Intro video (computer), type: file, required: true, options: { media: videos } }
-              - { name: loop, label: Loop video (computer), type: file, options: { media: videos }, description: Plays again and again after the intro. }
-              - { name: introMobile, label: Intro video (phone), type: file, options: { media: videos } }
+              - { name: intro, label: Main video (computer), type: file, required: true, options: { media: videos } }
+              - { name: loop, label: Loop video (computer, optional), type: file, options: { media: videos }, description: Leave empty to repeat the main video. }
+              - { name: introMobile, label: Main video (phone), type: file, options: { media: videos } }
               - { name: loopMobile, label: Loop video (phone), type: file, options: { media: videos } }
               - { name: poster, component: photo, label: Video poster (first frame), description: Shows before the video starts, and for people who turn off motion. If empty, the hero photo is used. }
               - { name: posterAlt, component: photoAlt, label: Poster description }

@@ -88,9 +88,18 @@ Every page has the same parts:
 
 ---
 
-## 5. Make a concept page live
+## 5. Hide a page, or bring it back
 
-Tastings, Gatherings and Hands-on are **concepts**. Right now:
+Tastings, Slow living, Gatherings and Hands-on are **hidden** for now. Their text is still saved.
+
+- **Show this page on the site** off = the page has no web address (404) and every link to it disappears.
+- To bring a page back: open it in **Pages**, switch **Show this page on the site** on, and Save.
+- To put it in the top menu too: open **Settings**, **Menu**, add the page name and its link (like `/tastings-lisbon/`), and Save.
+- The homepage is always on.
+
+## 5b. Make a concept page live
+
+Tastings, Gatherings and Hands-on are **concepts**. When they are shown:
 
 - They show the pill **Concept, to confirm**.
 - Google is told **not** to list them.

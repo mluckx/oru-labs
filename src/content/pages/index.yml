@@ -1,73 +1,31 @@
 # Start page (the address "/"). Words in *stars* get the accent colour.
+published: true
 navLabel: Oru Labs
 confirmed: true
 order: 0
 seo:
-  title: Oru Labs | Meeting Room and Slow Gatherings in Graça, Lisbon
-  description: Oru Labs is a room above Lisbon with one of the best views in the city. Book the meeting room in Graça, or explore slow living, tastings and small gatherings.
+  title: Oru Labs | Meeting Room with a View in Graça, Lisbon
+  description: Oru Labs is a room above Lisbon with one of the best views in the city. Book the meeting room in Graça for meetings, brainstorms, afterworks and small workshops.
 hero:
   eyebrow: Oru Labs, Graça, Lisbon
   title: Come offline. *Come back to the roots.*
-  lead: Oru Labs is a room above Lisbon with one of the best views in the city, in Graça. Book the studio for meetings and workshops today, and explore slow living, tastings and small gatherings with us.
+  lead: Oru Labs is a room above Lisbon with one of the best views in the city, in Graça. Book the studio for meetings, brainstorms, afterworks and small workshops.
   buttons:
     - label: Book the studio
       href: /meeting-room-lisbon/#book
-    - label: Explore the concept
-      href: "#categories"
+    - label: See the studio
+      href: "#studio"
   image: /src/media/oru-room.webp
   imageAlt: Wooden table by open glass doors with a view over Lisbon
   imagePosition: 50% 55%
   caption: "Open daily, {hours}. Studio: {price} per hour excl. VAT."
   video:
-    intro: /video/graca-intro-1080.mp4
-    loop: /video/graca-loop-1080.mp4
-    introMobile: /video/graca-intro-720.mp4
-    loopMobile: /video/graca-loop-720.mp4
+    intro: /video/graca-hero-1080.mp4
+    introMobile: /video/graca-hero-720.mp4
     poster: /src/media/graca-hero-poster.jpg
-    posterAlt: Open glass doors to the terrace, with the view over Graça and the castle
+    posterAlt: The view over Graça to the castle and the river
     position: 18% 50%
 sections:
-  - _block: categories
-    id: categories
-    label: Explore
-    title: Five ways into *Oru Labs*
-    sub: "One room above Lisbon, with one clear offer today: the studio. The rest is the concept we are shaping."
-    items:
-      - title: Studio
-        size: big
-        href: /meeting-room-lisbon/
-        badge: Bookable now
-        text: "A bright meeting room and workshop space in Graça, with a terrace view. {capacities}."
-        meta: "{price} per hour excl. VAT. Open daily, {hours}."
-        linkLabel: Book the studio
-        image: /src/media/oru-table.webp
-        imageAlt: Oval wooden table in front of open glass doors
-        imagePosition: 50% 62%
-      - title: Tastings
-        size: small
-        color: brick
-        href: /tastings-lisbon/
-        text: A cacao welcome, and Portuguese wine with Ecuadorian chocolate.
-        linkLabel: Explore tastings
-      - title: Slow living
-        size: small
-        color: green
-        href: /slow-living-lisbon/
-        kicker: Our concept
-        text: Come offline. Come back to the roots. Our why, in short.
-        linkLabel: Read our why
-      - title: Gatherings
-        size: half
-        color: slate
-        href: /small-gatherings-lisbon/
-        text: One evening, one long table, six seats, with the light over the city.
-        linkLabel: Explore gatherings
-      - title: Hands-on
-        size: half
-        color: ochre
-        href: /hands-on-workshops-lisbon/
-        text: Learn a Latin American classic with your hands, then share it.
-        linkLabel: Explore hands-on
   - _block: glance
     id: studio
     panel: true
@@ -84,11 +42,11 @@ sections:
     label: Our why
     title: Come offline. *Come back to the roots.*
     text: "Lisbon is beautiful, and still hard to belong to. So we opened a room with a view we never get tired of: a long table, the light over the city, and a few people worth meeting."
-    showValues: true
-    showQuote: true
+    showValues: false
+    showQuote: false
     buttons:
-      - label: Read about slow living
-        href: /slow-living-lisbon/
+      - label: See the meeting room
+        href: /meeting-room-lisbon/
   - _block: cta
     id: book
     title: Start with a meeting. *Stay for the view.*

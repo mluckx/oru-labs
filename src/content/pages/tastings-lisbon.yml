@@ -1,5 +1,7 @@
 # Concept page. Set confirmed to true only when the offer is real.
 # While confirmed is false: Google is told not to list the page, and it stays out of the sitemap.
+# Hidden for now (Dec 2026). Set published to true to bring the page back.
+published: false
 navLabel: Tastings
 confirmed: false
 order: 2

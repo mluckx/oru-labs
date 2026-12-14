@@ -1,8 +1,9 @@
 ---
-import { getCollection } from 'astro:content';
 import PageView from '../components/PageView.astro';
+import { getPages } from '../lib/site';
 export async function getStaticPaths() {
-  const pages = await getCollection('pages');
+  // getPages() skips pages with \`published: false\`, so they get no URL (404).
+  const pages = await getPages();
   return pages.filter((p) => p.id !== 'index').map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
