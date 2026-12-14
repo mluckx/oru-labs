@@ -11,7 +11,7 @@ Short and simple. Read one part at a time.
 - You click **Save**. The website updates in about 1 to 2 minutes.
 - Your Oru Labs assistant can change the same files when you ask in chat.
 
-Now there is only a hidden preview. The real domain is not set yet.
+The site is live at https://oru-labs.com and open to Google (since 14 Dec 2026).
 
 ---
 
@@ -40,8 +40,9 @@ On the left you see two things:
 | Menu | The links at the top of the page. |
 | Our four values | The 4 coloured tiles (Offline, Roots, Artisan, Small groups). |
 | Valéria's quote | The quote and the name under it. |
-| Website address | The web address. Now the preview address. |
-| Preview mode | On = hidden from Google. Switch off at launch. |
+| Website address | The web address: https://oru-labs.com. Do not change. |
+| Preview mode | Off = live for Google (now). On = hidden from Google again. |
+| Google Analytics 4 ID | Like G-XXXXXXXXXX. Empty = no analytics code at all. Filled = the Google tag is on every page. |
 
 **Magic words.** In any text you can write:
 
@@ -153,7 +154,7 @@ The site then lists the page for Google, adds it to the sitemap, and removes the
 - Content: `src/content/pages/*.yml` (one file per page) and `src/content/site/settings.yml`. Schema: `src/content.config.ts`.
 - Editor config: `.pages.yml`. Media: `src/media` (saved in content as `/src/media/<file>`).
 - Build: `npm run build` (output `dist/`). Check: `npm run check:links` (links, anchors, one H1, canonical, JSON-LD, copy rules, image metadata).
-- Deploy: `.github/workflows/deploy-pages.yml` runs on every push to `main` (every editor Save): build with `PREVIEW=true` and `SITE_URL=https://oru-labs.com`, then the checks, then GitHub Pages. A failed check stops the deploy. CI uses the safe word list `scripts/copy-rules.ci.json`; the full list stays local and uncommitted.
+- Deploy: `.github/workflows/deploy-pages.yml` runs on every push to `main` (every editor Save): build with `SITE_URL=https://oru-labs.com` (preview follows `settings.yml`), then the checks, then GitHub Pages. A failed check stops the deploy. CI uses the safe word list `scripts/copy-rules.ci.json`; the full list stays local and uncommitted.
 - Site URL: `siteUrl` in `settings.yml` (or env `SITE_URL`). Now `https://oru-labs.com`, so the base is `/`. A sub-path would set the base (e.g. `https://example.github.io/repo` gives `/repo`). Custom domain: `public/CNAME` holds `oru-labs.com`. Preview switch: `preview` in `settings.yml` (or env `PREVIEW=true|false`).
 - Links in content are written from the site root (`/meeting-room-lisbon/`). The `u()` helper adds the base path.
 - Sitemap, `robots.txt` and `llms.txt` are generated from the content. Pages with `confirmed: false` get `noindex,follow` and are left out of the sitemap.
@@ -161,21 +162,19 @@ The site then lists the page for Google, adds it to the sitemap, and removes the
 
 ---
 
-## 9. Preview and launch
+## 9. Live site
 
-**Now: a hidden preview** at https://oru-labs.com/
+**Live since 14 Dec 2026** at https://oru-labs.com/
 
-- In **Settings**, `Preview mode` is **on**. Every page tells Google: do not list, do not follow. `robots.txt` blocks all robots.
+- In **Settings**, `Preview mode` is **off**. Home and Studio are open to Google. `robots.txt` allows all and points to `/sitemap.xml`.
+- The sitemap lists only pages that are shown and confirmed. Hidden and concept pages stay out.
+- The 404 page is never listed.
+- Analytics: paste the GA4 ID in **Settings**, **Google Analytics 4 ID**, and Save.
 - The repo is `mluckx/oru-labs` on GitHub.
-
-**Launch later (needs Michaël's OK):**
-
-1. In **Settings**, switch **Preview mode** off.
-2. Set the real booking link.
 
 **Saves go live by themselves.**
 
-- Click **Save** in the editor. The preview updates in about 1 to 2 minutes.
+- Click **Save** in the editor. The site updates in about 1 to 2 minutes.
 - Reload the page to see it. (Your browser may keep the old page for a minute.)
 
 **If a change does not show up:**
@@ -187,7 +186,7 @@ The site then lists the page for Google, adds it to the sitemap, and removes the
    - Red cross = it failed. The old version stays online, nothing breaks.
 3. If it is red: click it to see the reason, or ask the Oru Labs assistant in chat. A common cause is a missing photo, or a banned word or an em dash in the text.
 
-Before launch, decide:
+Still to decide:
 
 - The real booking link.
 - Valéria's quote, and the cacao and wine offers.

@@ -135,5 +135,5 @@ sections:
   - _block: cta
     id: book
     title: Let's talk *time.*
-    text: Booking flow placeholder. Pick a day and a time, and we confirm and share the details.
+    text: Pick a day and a time, and we confirm and share the details.
     buttonLabel: Book the studio

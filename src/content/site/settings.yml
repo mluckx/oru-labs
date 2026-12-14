@@ -6,8 +6,10 @@
 
 # Website address: the real domain (GitHub Pages, custom domain).
 siteUrl: https://oru-labs.com
-# Preview mode ON = hidden from Google (noindex,nofollow, robots.txt blocks all). Set to false at launch.
-preview: true
+# Preview mode ON = hidden from Google (noindex,nofollow, robots.txt blocks all). Live since 14 Dec 2026.
+preview: false
+# Google Analytics 4 measurement ID, like G-XXXXXXXXXX. Empty = no analytics code at all.
+ga4Id: ""
 siteName: Oru Labs
 tagline: A room above Lisbon, for good work and slow evenings.
 location: Graça, near Miradouro da Senhora do Monte
@@ -54,7 +56,6 @@ booking:
   # PLACEHOLDER. Put the real booking link or a mailto: link here later.
   url: /meeting-room-lisbon/#book
   buttonLabel: Book the studio
-  placeholderNote: Nothing is sent yet. Booking link is a placeholder.
 
 nav:
   - label: Studio
@@ -94,4 +95,3 @@ quote:
   text: Cacao has been shared around tables for centuries where I come from, and I want to bring that spirit into this room. Slow sessions, honest conversations, and the kind of connection that stays with you after you leave.
   name: Valéria, host at Oru Labs
 
-footerNote: Preview version. Not the final website.

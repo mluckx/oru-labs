@@ -31,14 +31,20 @@ if (ogImage) {
 <title>{title}</title>
 <meta name="description" content={description}>
 <link rel="canonical" href={canonical}>
-{isPreview ? <meta name="robots" content="noindex,nofollow"> : noindex && <meta name="robots" content="noindex,follow">}
+<meta name="robots" content={isPreview ? "noindex,nofollow" : noindex ? "noindex,follow" : "index,follow,max-image-preview:large"}>
 <meta name="theme-color" content="#F7F5F1">
 <link rel="preload" href={u("/fonts/poppins-500.woff2")} as="font" type="font/woff2" crossorigin>
 <link rel="preload" href={u("/fonts/poppins-400.woff2")} as="font" type="font/woff2" crossorigin>
 {preloadImage && <link rel="preload" as="image" imagesrcset={preloadImage.srcset} imagesizes={preloadImage.sizes} type={preloadImage.type} fetchpriority="high">}
 <link rel="icon" type="image/svg+xml" href={u("/logo/favicon-oru-labs-swap.svg")}>
 <link rel="apple-touch-icon" href={u("/logo/apple-touch-icon-oru-labs-swap.png")}>
-{!isPreview && <link rel="sitemap" href={u("/sitemap-index.xml")}>}
+{!isPreview && <link rel="sitemap" type="application/xml" href={u("/sitemap.xml")}>}
+{st.ga4Id && (
+  <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${st.ga4Id}`}></script>
+    <script is:inline define:vars={{ id: st.ga4Id }}>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',id);</script>
+  </>
+)}
 <meta property="og:site_name" content={st.siteName}>
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>

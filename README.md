@@ -1,4 +1,4 @@
-# Oru Labs website (preview)
+# Oru Labs website
 
 Static site built with Astro. Content lives in `src/content/` and is edited with Pages CMS (`.pages.yml`).
 
@@ -6,4 +6,4 @@ Static site built with Astro. Content lives in `src/content/` and is edited with
 - Check: `npm run check:links`
 - Editing guide: `README-editing.md`
 
-This is a preview build: every page is `noindex,nofollow`.
+Live at https://oru-labs.com. Preview mode (`preview` in settings.yml) is off, so pages are indexable.

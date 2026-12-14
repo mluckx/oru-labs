@@ -38,7 +38,7 @@ export function buildJsonLd(entry: any, st: Settings) {
       description: plain(d.seo.description, st),
       image: absolute('/og/oru-labs-og.jpg', st),
       parentOrganization: { '@id': orgId },
-      address: { '@type': 'PostalAddress', addressLocality: 'Lisboa', addressRegion: 'Lisboa', addressCountry: 'PT' },
+      address: { '@type': 'PostalAddress', addressLocality: 'Graça, Lisbon', addressRegion: 'Lisboa', addressCountry: 'PT' },
       areaServed: { '@type': 'City', name: 'Lisbon' },
       priceRange: `${st.price.symbol}${st.price.amount} per ${st.price.unit} ${st.price.vatNote}`,
       maximumAttendeeCapacity: max,

@@ -11,7 +11,7 @@ export const GET: APIRoute = async () => {
   const body = [
     `# ${st.siteName}`, '',
     `> ${st.siteName} is a room above Lisbon with one of the best views in the city, in ${st.location}. Its one bookable offer today is the studio: a meeting room and workshop space for rent at ${price}, open daily ${st.hours.opens} to ${st.hours.closes}. Capacities: ${caps}. Amenities: ${st.amenities.join(', ')}.`, '',
-    isPreview ? `Note: this is a preview build, not the final website. Please do not index or cite it.` : `Note: the domain may change before launch.`, '',
+    isPreview ? `Note: this is a preview build, not the final website. Please do not index or cite it.` : `Official website: ${absolute('/', st)}`, '',
     '## Confirmed', '', ...ok.map(line), '',
     ...(concept.length ? ['## Concept, to confirm (not offers yet, no prices)', '', ...concept.map(line), ''] : []),
     '## Rules', '',

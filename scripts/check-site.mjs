@@ -92,13 +92,21 @@ for (const [route, { f, s }] of Object.entries(pagesHtml)) {
 }
 
 // Text files
+if (!PREVIEW && !/Sitemap: https?:\/\/\S+\/sitemap\.xml/.test(readFileSync(join(DIST, 'robots.txt'), 'utf8'))) err('robots.txt', 'live robots.txt needs a Sitemap line');
+// Analytics: no Google tag at all unless settings.yml has ga4Id
+for (const [route, { f, s }] of Object.entries(pagesHtml)) {
+  const hasGa = /googletagmanager\.com|gtag\(/.test(s);
+  if (!settings.ga4Id && hasGa) err(f, 'analytics code present but ga4Id is empty');
+  if (settings.ga4Id && !hasGa && route !== '/404/') err(f, 'ga4Id is set but the Google tag is missing');
+  if (/Preview version|placeholder/i.test(s.replace(/<script[\s\S]*?<\/script>/g, ''))) warn.push(route + ': visible preview or placeholder text');
+}
 if (PREVIEW && !/Disallow: \/\s*$/.test(readFileSync(join(DIST, 'robots.txt'), 'utf8'))) err('robots.txt', 'preview robots.txt must disallow all');
-for (const f of PREVIEW ? ['robots.txt', 'llms.txt'] : ['robots.txt', 'llms.txt', 'sitemap-index.xml', 'sitemap-0.xml']) {
+for (const f of PREVIEW ? ['robots.txt', 'llms.txt'] : ['robots.txt', 'llms.txt', 'sitemap.xml']) {
   const p = join(DIST, f); if (!existsSync(p)) { err(f, 'missing'); continue; }
   const s = readFileSync(p, 'utf8');
   for (const b of BANNED) if (b.test(s)) err(f, `copy rule ${b}`);
 }
-const sm = PREVIEW ? '' : readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8');
+const sm = PREVIEW ? '' : readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
 for (const [route, { s }] of PREVIEW ? [] : Object.entries(pagesHtml)) {
   const inMap = sm.includes(`/${route.replace(/^\//, '')}</loc>`) || (route === '/' && /\.com\/<\/loc>/.test(sm));
   const noindex = s.includes('noindex');

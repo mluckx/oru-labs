@@ -91,5 +91,5 @@ sections:
   - _block: cta
     id: book
     title: Start with a meeting. *Stay for the view.*
-    text: "Book the studio for your next meeting, brainstorm or workshop. Booking flow placeholder: pick a day and a time, and we confirm."
+    text: "Book the studio for your next meeting, brainstorm or workshop. Pick a day and a time, and we confirm."
     buttonLabel: Book the studio

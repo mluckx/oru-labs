@@ -1,7 +1,7 @@
 # Build the Astro site and publish it to GitHub Pages on every push to main
-# (this includes every Save in Pages CMS). Preview mode is forced ON here:
-# noindex,nofollow on every page, robots.txt disallows all, no sitemap.
-name: Deploy preview to GitHub Pages
+# (this includes every Save in Pages CMS). Preview mode follows settings.yml
+# (preview: false = live and indexable).
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -18,7 +18,6 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PREVIEW: "true"
   SITE_URL: https://oru-labs.com
 
 jobs:
