@@ -17,8 +17,8 @@ a{color:inherit;text-decoration:none}ul,ol{list-style:none}
 .top .adr{font-size:13.5px;line-height:1.25;max-width:22ch}
 .nav{display:flex;gap:clamp(14px,1.8vw,28px);margin-left:auto;font-weight:500;font-size:14px}
 .nav a:hover,.nav a[aria-current]{color:var(--terra-btn)}
-.btn{display:inline-block;background:var(--terra-btn);color:#fff;font-weight:500;font-size:14px;transition:.2s;cursor:pointer}
-.btn:hover{background:var(--terra-hover)}.btn.w{background:#fff;color:var(--ink)}.btn.w:hover{background:var(--ink);color:#fff}
+.btn{display:inline-block;background:var(--cta);color:var(--cta-tx);font-weight:500;font-size:14px;transition:.2s;cursor:pointer}
+.btn:hover{background:var(--cta-hover)}.btn:focus-visible{outline-color:var(--cta-hover)}.btn.w{background:#fff;color:var(--ink)}.btn.w:hover{background:var(--ink);color:#fff}
 .lnk{font-weight:500;border-bottom:1px solid currentColor;padding-bottom:2px;font-size:14px;display:inline-block}
 .lnk:hover{color:var(--terra-btn)}
 .cta-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:30px}
@@ -42,7 +42,7 @@ a{color:inherit;text-decoration:none}ul,ol{list-style:none}
 .cat-studio .bg{position:absolute;inset:0}.cat-studio .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 30%,#000000b8 100%)}
 .cat-studio>*{position:relative;z-index:1}
 .cat-studio h3{font-size:clamp(40px,5vw,80px)}.cat-studio p{max-width:44ch;font-size:15.5px}.cat-studio .meta{margin-top:10px;font-weight:500}
-.cat-studio .go{background:var(--terra-btn);border:0;padding:13px 24px;border-radius:var(--rad)}
+.cat-studio .go{background:var(--cta);color:var(--cta-tx);border:0;padding:13px 24px;border-radius:var(--rad)}
 .badge{display:inline-block;background:#FBFAF7;color:#111;border-radius:99px;padding:4px 14px;font-size:12.5px;font-weight:500}
 .cat-s{grid-column:span 2}.cat-h{grid-column:span 3}
 .t-slate{background:var(--m-slate);color:#111}.t-green{background:var(--m-green);color:var(--m-cream)}.t-brick{background:var(--m-brick);color:var(--m-cream)}.t-ochre{background:var(--m-ochre);color:#111}
@@ -216,3 +216,6 @@ footer .fl a{display:inline-block;padding:4px 0;min-height:24px}
 .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s;pointer-events:none}
 .hv.on{opacity:1}
 @media (prefers-reduced-motion: reduce){.hv{display:none}}
+/* CTA buttons: one shared token. Gold = the ochre of the Hands-on tile and the "labs" in the logo.
+   Near-black text like the tiles: 5.7:1 on #B5843F, 4.9:1 on the hover gold. */
+:root{--cta:var(--m-ochre);--cta-hover:#A8793A;--cta-tx:#111}
