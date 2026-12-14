@@ -93,11 +93,12 @@ for (const [route, { f, s }] of Object.entries(pagesHtml)) {
 
 // Text files
 if (!PREVIEW && !/Sitemap: https?:\/\/\S+\/sitemap\.xml/.test(readFileSync(join(DIST, 'robots.txt'), 'utf8'))) err('robots.txt', 'live robots.txt needs a Sitemap line');
-// Analytics: no Google tag at all unless settings.yml has ga4Id
+// Tags: no Google Tag Manager code unless settings.yml has gtmId
 for (const [route, { f, s }] of Object.entries(pagesHtml)) {
-  const hasGa = /googletagmanager\.com|gtag\(/.test(s);
-  if (!settings.ga4Id && hasGa) err(f, 'analytics code present but ga4Id is empty');
-  if (settings.ga4Id && !hasGa && route !== '/404/') err(f, 'ga4Id is set but the Google tag is missing');
+  const hasGa = /googletagmanager\.com/.test(s);
+  if (!settings.gtmId && hasGa) err(f, 'tag code present but gtmId is empty');
+  if (settings.gtmId && (!s.includes(settings.gtmId + "');") && !s.includes('gtm.js')) ) err(f, 'gtmId is set but the GTM snippet is missing');
+  if (settings.gtmId && !s.includes('ns.html?id=' + settings.gtmId)) err(f, 'gtmId is set but the GTM noscript iframe is missing');
   if (/Preview version|placeholder/i.test(s.replace(/<script[\s\S]*?<\/script>/g, ''))) warn.push(route + ': visible preview or placeholder text');
 }
 if (PREVIEW && !/Disallow: \/\s*$/.test(readFileSync(join(DIST, 'robots.txt'), 'utf8'))) err('robots.txt', 'preview robots.txt must disallow all');

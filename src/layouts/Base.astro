@@ -28,6 +28,10 @@ if (ogImage) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+{/* Google Tag Manager: only when gtmId is set in settings.yml */}
+{st.gtmId && (
+  <script is:inline define:vars={{ gtmId: st.gtmId }}>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',gtmId);</script>
+)}
 <title>{title}</title>
 <meta name="description" content={description}>
 <link rel="canonical" href={canonical}>
@@ -39,12 +43,6 @@ if (ogImage) {
 <link rel="icon" type="image/svg+xml" href={u("/logo/favicon-oru-labs-swap.svg")}>
 <link rel="apple-touch-icon" href={u("/logo/apple-touch-icon-oru-labs-swap.png")}>
 {!isPreview && <link rel="sitemap" type="application/xml" href={u("/sitemap.xml")}>}
-{st.ga4Id && (
-  <>
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${st.ga4Id}`}></script>
-    <script is:inline define:vars={{ id: st.ga4Id }}>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',id);</script>
-  </>
-)}
 <meta property="og:site_name" content={st.siteName}>
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
@@ -62,6 +60,7 @@ if (ogImage) {
 {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
 </head>
 <body>
+{st.gtmId && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${st.gtmId}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>}
 <a class="skip" href="#main">Skip to content</a>
 <Header path={path} />
 <main id="main">

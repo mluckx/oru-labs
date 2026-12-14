@@ -8,8 +8,8 @@
 siteUrl: https://oru-labs.com
 # Preview mode ON = hidden from Google (noindex,nofollow, robots.txt blocks all). Live since 14 Dec 2026.
 preview: false
-# Google Analytics 4 measurement ID, like G-XXXXXXXXXX. Empty = no analytics code at all.
-ga4Id: ""
+# Google Tag Manager container ID, like GTM-XXXXXXX. GA4 is set up inside GTM. Empty = no tag code at all.
+gtmId: GTM-MVCHX5SK
 siteName: Oru Labs
 tagline: A room above Lisbon, for good work and slow evenings.
 location: Graça, near Miradouro da Senhora do Monte

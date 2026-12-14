@@ -420,7 +420,7 @@ content:
     fields:
       - { name: siteUrl, label: Website address, type: string, required: true, description: "The real domain: `https://oru-labs.com`. Do not change." }
       - { name: preview, label: Preview mode (hidden from Google), type: boolean, description: "**On** = no page is listed in Google. Switch **off** only at launch." }
-      - { name: ga4Id, label: Google Analytics 4 ID (optional), type: string, description: "Like `G-XXXXXXXXXX`. Leave empty for no analytics. When filled, the Google tag is added to every page." }
+      - { name: gtmId, label: Google Tag Manager ID (optional), type: string, description: "Like `GTM-XXXXXXX`. Google Analytics 4 is set up inside Tag Manager. Leave empty for no tags at all." }
       - { name: siteName, label: Brand name, type: string, required: true }
       - { name: tagline, label: Footer tagline, type: string }
       - { name: location, label: Location line, type: string, description: "Keep it to the area. No street address." }

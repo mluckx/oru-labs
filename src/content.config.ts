@@ -80,7 +80,7 @@ const pages = defineCollection({
 const site = defineCollection({
   loader: glob({ pattern: 'settings.yml', base: './src/content/site' }),
   schema: z.object({
-    siteUrl: z.string().url(), preview: z.boolean().default(false), ga4Id: z.union([z.literal(''), z.string().regex(/^G-[A-Z0-9]+$/, 'GA4 ID looks like G-XXXXXXXXXX')]).nullish(), siteName: z.string(), tagline: z.string(), location: z.string(), area: z.string(),
+    siteUrl: z.string().url(), preview: z.boolean().default(false), gtmId: z.union([z.literal(''), z.string().regex(/^GTM-[A-Z0-9]+$/, 'GTM ID looks like GTM-XXXXXXX')]).nullish(), siteName: z.string(), tagline: z.string(), location: z.string(), area: z.string(),
     price: z.object({ amount: z.number(), currency: z.string(), symbol: z.string(), unit: z.string(), vatNote: z.string() }),
     hours: z.object({ opens: z.string(), closes: z.string(), label: z.string() }),
     capacities: z.array(z.object({ number: z.string(), label: z.string(), max: z.number(), color })),

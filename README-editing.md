@@ -42,7 +42,7 @@ On the left you see two things:
 | Valéria's quote | The quote and the name under it. |
 | Website address | The web address: https://oru-labs.com. Do not change. |
 | Preview mode | Off = live for Google (now). On = hidden from Google again. |
-| Google Analytics 4 ID | Like G-XXXXXXXXXX. Empty = no analytics code at all. Filled = the Google tag is on every page. |
+| Google Tag Manager ID | Now GTM-MVCHX5SK. Google Analytics 4 is set up inside Tag Manager. Empty = no tag code at all. |
 
 **Magic words.** In any text you can write:
 
@@ -169,7 +169,7 @@ The site then lists the page for Google, adds it to the sitemap, and removes the
 - In **Settings**, `Preview mode` is **off**. Home and Studio are open to Google. `robots.txt` allows all and points to `/sitemap.xml`.
 - The sitemap lists only pages that are shown and confirmed. Hidden and concept pages stay out.
 - The 404 page is never listed.
-- Analytics: paste the GA4 ID in **Settings**, **Google Analytics 4 ID**, and Save.
+- Analytics: Google Tag Manager (GTM-MVCHX5SK) is on every page. Set up Google Analytics 4 inside Tag Manager, not in the site.
 - The repo is `mluckx/oru-labs` on GitHub.
 
 **Saves go live by themselves.**
