@@ -49,7 +49,7 @@ sections:
       - name: Standing
         detail: 14 people, open floor
         color: green
-        image: /src/media/oru-flowers.webp
+        image: /src/media/img-2245.jpeg
         imageAlt: The room with space to stand and talk
       - name: Theatre
         detail: 10 people, rows
