@@ -29,7 +29,7 @@ hero:
     intro: /video/graca-hero-1080.mp4
     introMobile: /video/graca-hero-720.mp4
     poster: /src/media/img-2360.jpeg
-    posterAlt: The view over Graça to the castle and the river
+    posterAlt: "The view over Graça to the castle and the river "
     position: 18% 50%
 sections:
   - id: categories
