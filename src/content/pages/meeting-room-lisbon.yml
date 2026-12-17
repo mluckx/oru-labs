@@ -105,7 +105,7 @@ sections:
       between sessions.
     image: /src/media/oru-view-castle.webp
     imageAlt: Terrace looking over Graça towards the castle and the river
-    imagePosition: 50% 85%
+    imagePosition: 50% 50%
     _block: view
   - id: price
     panel: true
