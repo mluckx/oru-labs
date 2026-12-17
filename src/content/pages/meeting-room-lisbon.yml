@@ -44,7 +44,7 @@ sections:
       - name: Boardroom
         detail: 4 to 6 people, seated
         color: slate
-        image: /src/media/oru-table-detail.webp
+        image: /src/media/img-2236.jpeg
         imageAlt: Wooden table set for a boardroom meeting
       - name: Standing
         detail: 14 people, open floor
@@ -60,7 +60,7 @@ sections:
       - name: Workshop
         detail: 8 people, one table
         color: ochre
-        image: /src/media/oru-table.webp
+        image: /src/media/img-2426.jpeg
         imageAlt: Oval table ready for a workshop
         imagePosition: 50% 62%
     _block: setups
