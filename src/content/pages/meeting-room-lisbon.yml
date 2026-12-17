@@ -21,8 +21,8 @@ hero:
       href: "#book"
     - label: See capacities
       href: "#setups"
-  image: /src/media/oru-table.webp
-  imageAlt: Oval wooden table in front of open glass doors
+  image: /src/media/img-2238.jpeg
+  imageAlt: Oval wooden table in front of open glass doors, person with a computer
   imagePosition: 50% 62%
   caption: Open daily, {hours}. {price} per hour excl. VAT.
   video: {}
@@ -54,7 +54,7 @@ sections:
       - name: Theatre
         detail: 10 people, rows
         color: brick
-        image: /src/media/oru-room.webp
+        image: /src/media/img-2233.jpeg
         imageAlt: The room set in rows facing the view
         imagePosition: 50% 60%
       - name: Workshop
@@ -103,7 +103,7 @@ sections:
     sub: >-
       Hills, rooftops, the castle and the river. Step out onto the terrace
       between sessions.
-    image: /src/media/img-2175.jpeg
+    image: /src/media/img-2186.jpeg
     imageAlt: Terrace looking over Graça towards the castle and the river
     imagePosition: 50% 62%
     _block: view
