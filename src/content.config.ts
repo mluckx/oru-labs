@@ -68,10 +68,14 @@ const pages = defineCollection({
     hero: z.object({
       eyebrow: z.string().optional(), title: z.string(), lead: z.string().optional(),
       buttons, image: img, imageAlt: z.string(), imagePosition: z.string().optional(), caption: z.string().optional(),
-      video: z.object({
-        intro: vid, loop: vid.optional(), introMobile: vid.optional(), loopMobile: vid.optional(),
-        poster: img.optional(), posterAlt: z.string().optional(), position: z.string().optional(),
-      }).optional(),
+      // The editor saves an empty `video: {}` when a page has no video. Treat that as no video.
+      video: z.preprocess(
+        (v) => (v && typeof v === 'object' && !(v as { intro?: unknown }).intro ? undefined : v),
+        z.object({
+          intro: vid, loop: vid.optional(), introMobile: vid.optional(), loopMobile: vid.optional(),
+          poster: img.optional(), posterAlt: z.string().optional(), position: z.string().optional(),
+        }).optional(),
+      ),
     }),
     sections: z.array(block).default([]),
   }),
