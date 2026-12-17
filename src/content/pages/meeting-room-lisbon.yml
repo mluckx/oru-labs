@@ -1,16 +1,21 @@
-# Studio page: the meeting room. This is the main page for Google.
-published: true
 navLabel: Studio
+published: true
 confirmed: true
 order: 1
 venue: true
 seo:
   title: Meeting Room in Lisbon with a View, Graça | Oru Labs
-  description: "Rent a meeting room in Lisbon with a terrace view, in Graça. {capacities}. {price} per hour excl. VAT, open daily {hours}."
+  description: >-
+    Rent a meeting room in Lisbon with a terrace view, in Graça. {capacities}.
+    {price} per hour excl. VAT, open daily {hours}.
 hero:
   eyebrow: Studio, meeting room for rent
   title: Meeting room in Lisbon, *with a view* over Graça
-  lead: A bright meeting room and workshop space for rent in Graça, near Miradouro da Senhora do Monte. For meetings, brainstorms, afterworks, small workshops and team offsites. WiFi, screen-share TV, kitchen and lift. {price} per hour excl. VAT, open daily {hours}.
+  lead: >-
+    A bright meeting room and workshop space for rent in Graça, near Miradouro
+    da Senhora do Monte. For meetings, brainstorms, afterworks, small workshops
+    and team offsites. WiFi, screen-share TV, kitchen and lift. {price} per hour
+    excl. VAT, open daily {hours}.
   buttons:
     - label: Book the studio
       href: "#book"
@@ -20,13 +25,19 @@ hero:
   imageAlt: Oval wooden table in front of open glass doors
   imagePosition: 50% 62%
   caption: Open daily, {hours}. {price} per hour excl. VAT.
+  video: {}
 sections:
-  - _block: intro
-    id: room
-    strong: Oru Labs is a bright meeting room in Graça, Lisbon, with a long table, natural light and a terrace.
-    text: Set it up as a boardroom, a standing session, a theatre row or a workshop space. Quiet, simple and made for meetings, brainstorms, afterworks, small workshops and team offsites, with one of the best views in Lisbon.
-  - _block: setups
-    id: setups
+  - id: room
+    strong: >-
+      Oru Labs is a bright meeting room in Graça, Lisbon, with a long table,
+      natural light and a terrace.
+    text: >-
+      Set it up as a boardroom, a standing session, a theatre row or a workshop
+      space. Quiet, simple and made for meetings, brainstorms, afterworks, small
+      workshops and team offsites, with one of the best views in Lisbon.
+    _block: intro
+  - id: setups
+    panel: false
     label: Capacities
     title: Four set-ups for your meeting room
     items:
@@ -52,10 +63,15 @@ sections:
         image: /src/media/oru-table.webp
         imageAlt: Oval table ready for a workshop
         imagePosition: 50% 62%
-  - _block: marquee
-    words: [Meetings, Afterworks, Brainstorms, Small workshops]
-  - _block: uses
-    id: uses
+    _block: setups
+  - words:
+      - Meetings
+      - Afterworks
+      - Brainstorms
+      - Small workshops
+    _block: marquee
+  - id: uses
+    panel: false
     label: What it is for
     title: What the meeting room is for
     linkLabel: Book the studio
@@ -79,16 +95,19 @@ sections:
         kicker: Up to 8 people
         text: One table, a kitchen close by, and time to work.
         color: ochre
-  - _block: view
-    id: view
+    _block: uses
+  - id: view
+    panel: false
     label: The view
     title: A meeting room with one of the best views in *Lisbon*
-    sub: Hills, rooftops, the castle and the river. Step out onto the terrace between sessions.
+    sub: >-
+      Hills, rooftops, the castle and the river. Step out onto the terrace
+      between sessions.
     image: /src/media/oru-view-castle.webp
     imageAlt: Terrace looking over Graça towards the castle and the river
-    imagePosition: 40% 45%
-  - _block: price
-    id: price
+    imagePosition: 50% 85%
+    _block: view
+  - id: price
     panel: true
     label: Price
     title: Meeting room price in Lisbon
@@ -107,11 +126,11 @@ sections:
       - name: Kitchen
         value: Close by
       - name: Lift
-        value: "Yes"
+        value: Yes
       - name: Terrace with view
-        value: "Yes"
-  - _block: faq
-    id: faq
+        value: Yes
+    _block: price
+  - id: faq
     panel: true
     label: Questions
     title: Renting the meeting room, *answered*
@@ -119,21 +138,32 @@ sections:
       - question: How much does it cost to rent the meeting room?
         answer: "{price} per hour, excluding VAT."
       - question: How many people fit?
-        answer: Boardroom for 4 to 6 people, workshop for 8, theatre for 10 and up to 14 standing.
+        answer: >-
+          Boardroom for 4 to 6 people, workshop for 8, theatre for 10 and up to
+          14 standing.
       - question: What is included?
-        answer: WiFi, a screen-share TV, a kitchen close by, a lift and a terrace with one of the best views in Lisbon.
+        answer: >-
+          WiFi, a screen-share TV, a kitchen close by, a lift and a terrace with
+          one of the best views in Lisbon.
       - question: When is the meeting room open?
         answer: Every day from {hours}.
       - question: Where is the meeting room?
-        answer: In Graça, Lisbon, near Miradouro da Senhora do Monte. We share the exact details when you book.
+        answer: >-
+          In Graça, Lisbon, near Miradouro da Senhora do Monte. We share the
+          exact details when you book.
       - question: Can I hold a party?
-        answer: No. Parties and loud noise are not allowed. Quiet afterwork drinks on the terrace are welcome.
-  - _block: rule
-    label: Room rule
+        answer: >-
+          No. Parties and loud noise are not allowed. Quiet afterwork drinks on
+          the terrace are welcome.
+    _block: faq
+  - label: Room rule
     text: No parties and no loud noise.
     accent: A quiet room, made for good work.
-  - _block: cta
-    id: book
+    _block: rule
+  - id: book
     title: Let's talk *time.*
-    text: Send us your date, time and group size. Valéria replies to confirm and share the details.
+    text: >-
+      Send us your date, time and group size. Valéria replies to confirm and
+      share the details.
     buttonLabel: Book the studio
+    _block: cta
