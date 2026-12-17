@@ -26,8 +26,8 @@ hero:
   imagePosition: 50% 55%
   caption: "Open daily, {hours}. Studio: {price} per hour excl. VAT."
   video:
-    intro: /video/graca-hero-1080.mp4
-    introMobile: /video/graca-hero-720.mp4
+    intro: /video/oru-sunset-hero-1080.mp4
+    introMobile: /video/oru-sunset-hero-720.mp4
     poster: /src/media/img-2360.jpeg
     posterAlt: "The view over Graça to the castle and the river "
     position: 18% 50%
